@@ -67,3 +67,26 @@ Each milestone: `ruff check`, `pytest`, then a commit.
 - Offline extractive model is a test double; real answer quality must be evaluated with a real provider (`EVAL_RAGAS_MODE=ragas`, `LLM_PROVIDER=openai`).
 - Tesseract is installed in the Docker image; on hosts without it, image-only pages get confidence 0 and go to review (safe failure).
 - Docker files could not be executed in the build environment (no Docker available); they are written to standard patterns.
+
+## 7. Decisions made during implementation
+
+- **Per-reranker score floor.** Reranker scores are normalised to [0,1] but their distributions differ, so
+  `RETRIEVAL_MIN_SCORE` defaults per reranker (cohere 0.30, cross_encoder 0.40, lexical 0.60); setting the env
+  var overrides it.
+- **Reranker input carries context.** Passages are sent to the reranker as
+  `Document: <file> (<type>) | Section: <title>` + text, so questions phrased by document ("in the title
+  commitment") rank correctly.
+- **Numbers via patterns over cited text.** Use cases 3-6 extract amounts/rates/dates with patterns over the
+  retrieved chunk text (verifiable, exact), and fall back to the LLM only when no pattern matches.
+- **Risk tier is rule-based** (`usecases/risk.py`) for auditability; mortgage type and status are LLM labels
+  constrained to a fixed label set with a verified evidence quote.
+- **Tables:** pdfplumber is kept as the extractor (PyMuPDF's `find_tables` was ~20x slower on the
+  amortization tables in this environment); `TABLE_EXTRACTOR=none` skips table extraction.
+- **Python 3.12+** (PEP 695 generics, `datetime.UTC`); Docker image uses 3.12.
+- **Thresholds:** `eval/thresholds.yaml` has an `offline` profile (CI regression gate, just below observed
+  values) and a `production` profile (targets for real-provider runs).
+- **Gradio** not built (optional in the brief).
+
+## 8. Status
+
+All milestones M1-M5 complete: see README "Known limitations" for what was not verified in this environment.

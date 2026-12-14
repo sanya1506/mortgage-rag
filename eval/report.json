@@ -1,0 +1,792 @@
+{
+  "meta": {
+    "generated_at": "2026-12-14T14:44:03+00:00",
+    "profile": "offline",
+    "llm": "extractive:extractive-v1",
+    "embeddings": "hash-384-v1",
+    "reranker": "lexical",
+    "vector_db": "chroma",
+    "retrieval_min_score": 0.6,
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "ingestion": {
+    "documents": 49,
+    "indexed": 48,
+    "needs_review": [
+      "LF-1003_appraisal_addendum_scan.pdf"
+    ],
+    "pages": 121,
+    "chunks": 533,
+    "seconds": 71.72,
+    "pages_per_min": 101.2
+  },
+  "index": {
+    "ChromaDB (vectors)": 3469476,
+    "SQLite (chunks, docs, logs)": 905216
+  },
+  "summary": {
+    "answer_accuracy": 0.9231,
+    "answered_rate": 1.0,
+    "ragas_mode": "offline",
+    "ragas": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7561,
+      "context_precision": 0.9329,
+      "context_recall": 1.0
+    },
+    "citation": {
+      "citation_precision": 1.0,
+      "citation_recall": 0.9615,
+      "page_accuracy": 1.0,
+      "citations_returned": 30
+    },
+    "no_answer": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333,
+      "tp": 7,
+      "fp": 0,
+      "fn": 1
+    },
+    "retrieval": {
+      "dense_only": {
+        "hit@5": 1.0,
+        "hit@1": 1.0
+      },
+      "sparse_only": {
+        "hit@5": 1.0,
+        "hit@1": 0.6923
+      },
+      "hybrid_rrf": {
+        "hit@5": 1.0,
+        "hit@1": 1.0
+      },
+      "hybrid_rrf_rerank": {
+        "hit@5": 1.0,
+        "hit@1": 1.0
+      }
+    },
+    "latency_ms": {
+      "p50": 42.57,
+      "p95": 90.97,
+      "mean": 67.6279
+    },
+    "by_type": {
+      "answerable": {
+        "n": 20,
+        "accuracy": 1.0
+      },
+      "multi_doc": {
+        "n": 6,
+        "accuracy": 0.6667
+      },
+      "unanswerable": {
+        "n": 8,
+        "accuracy": null
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "g001",
+      "type": "answerable",
+      "question": "What is the prepayment penalty clause in the loan agreement for LF-1002?",
+      "no_answer": false,
+      "answer": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
+      "confidence": 0.95,
+      "latency_ms": 782.93,
+      "citations": [
+        "LF-1002_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1002_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g002",
+      "type": "answerable",
+      "question": "What is the prepayment penalty clause in the loan agreement for LF-1005?",
+      "no_answer": false,
+      "answer": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
+      "confidence": 0.95,
+      "latency_ms": 77.35,
+      "citations": [
+        "LF-1005_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1005_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g003",
+      "type": "answerable",
+      "question": "What is the prepayment penalty clause in the loan agreement for LF-1001?",
+      "no_answer": false,
+      "answer": "Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "confidence": 0.95,
+      "latency_ms": 116.25,
+      "citations": [
+        "LF-1001_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1001_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g004",
+      "type": "answerable",
+      "question": "What is the prepayment penalty clause in the loan agreement for LF-1003?",
+      "no_answer": false,
+      "answer": "Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "confidence": 0.95,
+      "latency_ms": 40.06,
+      "citations": [
+        "LF-1003_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1003_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g005",
+      "type": "answerable",
+      "question": "Does the loan agreement for LF-1006 require a balloon payment?",
+      "no_answer": false,
+      "answer": "Because the monthly payments are calculated on a thirty-year amortization schedule, Borrower will owe a balloon payment of approximately $518,674.00 on 2031-06-01. Lender is under no obligation to refinance the loan at that time.",
+      "confidence": 0.76,
+      "latency_ms": 44.06,
+      "citations": [
+        "LF-1006_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1006_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6,
+      "context_precision": 0.7,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g006",
+      "type": "answerable",
+      "question": "Does the loan agreement for LF-1012 require a balloon payment?",
+      "no_answer": false,
+      "answer": "Because the monthly payments are calculated on a thirty-year amortization schedule, Borrower will owe a balloon payment of approximately $374,192.00 on 2031-03-01. Lender is under no obligation to refinance the loan at that time.",
+      "confidence": 0.76,
+      "latency_ms": 44.76,
+      "citations": [
+        "LF-1012_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1012_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6,
+      "context_precision": 0.7,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g007",
+      "type": "answerable",
+      "question": "Does the loan agreement for LF-1004 require a balloon payment?",
+      "no_answer": false,
+      "answer": "The monthly payments described in Section 5 fully amortize the Principal over the term of the loan, and no lump-sum final installment is required.",
+      "confidence": 0.925,
+      "latency_ms": 46.64,
+      "citations": [
+        "LF-1004_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1004_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8,
+      "context_precision": 0.7000000000000001,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g008",
+      "type": "answerable",
+      "question": "Does the loan agreement for LF-1008 require a balloon payment?",
+      "no_answer": false,
+      "answer": "The monthly payments described in Section 5 fully amortize the Principal over the term of the loan, and no lump-sum final installment is required.",
+      "confidence": 0.925,
+      "latency_ms": 41.23,
+      "citations": [
+        "LF-1008_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1008_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8,
+      "context_precision": 0.7000000000000001,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g009",
+      "type": "answerable",
+      "question": "What is the appraised value of the subject property for LF-1004?",
+      "no_answer": false,
+      "answer": "Based on the scope of work, assumptions, limiting conditions and appraiser's certification, my opinion of the market value of the subject property is $788,000.00 as of 2022-04-15. APPRAISED VALUE OF SUBJECT PROPERTY: $788,000.00.",
+      "confidence": 1.0,
+      "latency_ms": 38.6,
+      "citations": [
+        "LF-1004_appraisal_report.pdf p.1"
+      ],
+      "gold": [
+        "LF-1004_appraisal_report.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g010",
+      "type": "answerable",
+      "question": "What is the appraised value of the subject property for LF-1009?",
+      "no_answer": false,
+      "answer": "Based on the scope of work, assumptions, limiting conditions and appraiser's certification, my opinion of the market value of the subject property is $709,000.00 as of 2021-09-15. APPRAISED VALUE OF SUBJECT PROPERTY: $709,000.00.",
+      "confidence": 1.0,
+      "latency_ms": 42.79,
+      "citations": [
+        "LF-1009_appraisal_report.pdf p.1"
+      ],
+      "gold": [
+        "LF-1009_appraisal_report.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g011",
+      "type": "answerable",
+      "question": "What is the interest rate on the loan for LF-1003?",
+      "no_answer": false,
+      "answer": "Borrower will pay interest at a fixed yearly rate of 6.693%.",
+      "confidence": 0.85,
+      "latency_ms": 42.35,
+      "citations": [
+        "LF-1003_loan_agreement.pdf p.1"
+      ],
+      "gold": [
+        "LF-1003_loan_agreement.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6666666666666666,
+      "context_precision": 0.9166666666666666,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g012",
+      "type": "answerable",
+      "question": "What is the interest rate on the loan for LF-1011?",
+      "no_answer": false,
+      "answer": "Borrower will pay interest at a fixed yearly rate of 7.096%.",
+      "confidence": 0.85,
+      "latency_ms": 47.0,
+      "citations": [
+        "LF-1011_loan_agreement.pdf p.1"
+      ],
+      "gold": [
+        "LF-1011_loan_agreement.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6666666666666666,
+      "context_precision": 0.95,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g013",
+      "type": "answerable",
+      "question": "What is the loan servicing account status for LF-1004?",
+      "no_answer": false,
+      "answer": "Account status as of 2026-10-01: Delinquent - 60 days past due.",
+      "confidence": 0.95,
+      "latency_ms": 36.28,
+      "citations": [
+        "LF-1004_respa_disclosures.pdf p.1"
+      ],
+      "gold": [
+        "LF-1004_respa_disclosures.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g014",
+      "type": "answerable",
+      "question": "What is the loan servicing account status for LF-1005?",
+      "no_answer": false,
+      "answer": "Account status as of 2026-10-01: Paid in Full - loan satisfied and lien release recorded.",
+      "confidence": 0.95,
+      "latency_ms": 36.8,
+      "citations": [
+        "LF-1005_respa_disclosures.pdf p.1"
+      ],
+      "gold": [
+        "LF-1005_respa_disclosures.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g015",
+      "type": "answerable",
+      "question": "What is the proposed title insurance policy amount for LF-1007?",
+      "no_answer": false,
+      "answer": "Proposed Policy Amount: $458,200.00. 3. Title to the fee simple estate is at the Effective Date vested in: Taylor Castellanos.",
+      "confidence": 0.925,
+      "latency_ms": 35.87,
+      "citations": [
+        "LF-1007_title_commitment.pdf p.1"
+      ],
+      "gold": [
+        "LF-1007_title_commitment.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8,
+      "context_precision": 0.9166666666666666,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g016",
+      "type": "answerable",
+      "question": "What is the proposed title insurance policy amount for LF-1010?",
+      "no_answer": false,
+      "answer": "Proposed Policy Amount: $957,000.00. 3. Title to the fee simple estate is at the Effective Date vested in: Harper Abernathy.",
+      "confidence": 0.925,
+      "latency_ms": 43.72,
+      "citations": [
+        "LF-1010_title_commitment.pdf p.1"
+      ],
+      "gold": [
+        "LF-1010_title_commitment.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g017",
+      "type": "answerable",
+      "question": "Which company will service the loan for LF-1002 after the servicing transfer?",
+      "no_answer": false,
+      "answer": "Bluestone Mortgage Company presently intends to transfer servicing of your mortgage loan to Meridian Servicing Corp.. You will be notified in writing at least 15 days before the effective date of any transfer.",
+      "confidence": 0.9,
+      "latency_ms": 48.11,
+      "citations": [
+        "LF-1002_respa_disclosures.pdf p.1"
+      ],
+      "gold": [
+        "LF-1002_respa_disclosures.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.9166666666666666,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g018",
+      "type": "answerable",
+      "question": "Which company will service the loan for LF-1008 after the servicing transfer?",
+      "no_answer": false,
+      "answer": "Bluestone Mortgage Company presently intends to transfer servicing of your mortgage loan to Meridian Servicing Corp.. You will be notified in writing at least 15 days before the effective date of any transfer.",
+      "confidence": 0.9,
+      "latency_ms": 39.01,
+      "citations": [
+        "LF-1008_respa_disclosures.pdf p.1"
+      ],
+      "gold": [
+        "LF-1008_respa_disclosures.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.9166666666666666,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g019",
+      "type": "answerable",
+      "question": "What is the late charge for LF-1006?",
+      "no_answer": false,
+      "answer": "If Lender has not received the full amount of any monthly payment by the end of fifteen (15) calendar days after the date it is due, Borrower will pay a late charge of 5.000% of the overdue payment of principal and interest.",
+      "confidence": 1.0,
+      "latency_ms": 36.94,
+      "citations": [
+        "LF-1006_loan_agreement.pdf p.1"
+      ],
+      "gold": [
+        "LF-1006_loan_agreement.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.95,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g020",
+      "type": "answerable",
+      "question": "What is the late charge for LF-1012?",
+      "no_answer": false,
+      "answer": "If Lender has not received the full amount of any monthly payment by the end of fifteen (15) calendar days after the date it is due, Borrower will pay a late charge of 5.000% of the overdue payment of principal and interest.",
+      "confidence": 1.0,
+      "latency_ms": 35.62,
+      "citations": [
+        "LF-1012_loan_agreement.pdf p.1"
+      ],
+      "gold": [
+        "LF-1012_loan_agreement.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.8875,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g021",
+      "type": "multi_doc",
+      "question": "What is the appraised value in the appraisal report and the purchase price per sales contract in the loan agreement underwriting summary for LF-1001?",
+      "no_answer": false,
+      "answer": "Purchase price per sales contract: $591,000.00.",
+      "confidence": 0.7816,
+      "latency_ms": 50.21,
+      "citations": [
+        "LF-1001_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1001_appraisal_report.pdf p.1",
+        "LF-1001_loan_agreement.pdf p.2"
+      ],
+      "correct": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5454545454545454,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g022",
+      "type": "multi_doc",
+      "question": "What is the appraised value in the appraisal report and the purchase price per sales contract in the loan agreement underwriting summary for LF-1010?",
+      "no_answer": false,
+      "answer": "Purchase price per sales contract: $957,000.00.",
+      "confidence": 0.7816,
+      "latency_ms": 45.04,
+      "citations": [
+        "LF-1010_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1010_appraisal_report.pdf p.1",
+        "LF-1010_loan_agreement.pdf p.2"
+      ],
+      "correct": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5454545454545454,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g023",
+      "type": "multi_doc",
+      "question": "What monthly escrow payment is stated in the RESPA escrow account disclosure and in the loan agreement escrow items section for LF-1003?",
+      "no_answer": false,
+      "answer": "Your monthly mortgage payment for the coming year will be $2,958.56, of which $2,401.93 will be for principal and interest and $556.63 will go into your escrow account. Borrower shall pay to Lender on the day monthly payments are due a sum for Escrow Items, initially $556.63 per month, covering property taxes and hazard insurance.",
+      "confidence": 0.7308,
+      "latency_ms": 47.83,
+      "citations": [
+        "LF-1003_respa_disclosures.pdf p.1",
+        "LF-1003_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1003_respa_disclosures.pdf p.1",
+        "LF-1003_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6666666666666666,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g024",
+      "type": "multi_doc",
+      "question": "What monthly escrow payment is stated in the RESPA escrow account disclosure and in the loan agreement escrow items section for LF-1011?",
+      "no_answer": false,
+      "answer": "Your monthly mortgage payment for the coming year will be $8,168.92, of which $7,623.83 will be for principal and interest and $545.09 will go into your escrow account. Borrower shall pay to Lender on the day monthly payments are due a sum for Escrow Items, initially $545.09 per month, covering property taxes and hazard insurance.",
+      "confidence": 0.7308,
+      "latency_ms": 75.18,
+      "citations": [
+        "LF-1011_respa_disclosures.pdf p.1",
+        "LF-1011_loan_agreement.pdf p.2"
+      ],
+      "gold": [
+        "LF-1011_respa_disclosures.pdf p.1",
+        "LF-1011_loan_agreement.pdf p.2"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6666666666666666,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g025",
+      "type": "multi_doc",
+      "question": "What is the principal loan amount in the loan agreement and the proposed title policy amount in the title commitment for LF-1005?",
+      "no_answer": false,
+      "answer": "Proposed Policy Amount: $1,366,100.00. 3. Title to the fee simple estate is at the Effective Date vested in: Casey Nakamura. In return for a loan that Borrower has received, Borrower promises to pay U.S. $1,366,100.00 (this amount is called the \"Principal\"), plus interest, to the order of Lender.",
+      "confidence": 0.7124,
+      "latency_ms": 44.98,
+      "citations": [
+        "LF-1005_title_commitment.pdf p.1",
+        "LF-1005_loan_agreement.pdf p.1"
+      ],
+      "gold": [
+        "LF-1005_loan_agreement.pdf p.1",
+        "LF-1005_title_commitment.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.75,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g026",
+      "type": "multi_doc",
+      "question": "What is the principal loan amount in the loan agreement and the proposed title policy amount in the title commitment for LF-1009?",
+      "no_answer": false,
+      "answer": "Proposed Policy Amount: $701,600.00. 3. Title to the fee simple estate is at the Effective Date vested in: Emerson Delacroix. In return for a loan that Borrower has received, Borrower promises to pay U.S. $701,600.00 (this amount is called the \"Principal\"), plus interest, to the order of Lender.",
+      "confidence": 0.7124,
+      "latency_ms": 40.42,
+      "citations": [
+        "LF-1009_title_commitment.pdf p.1",
+        "LF-1009_loan_agreement.pdf p.1"
+      ],
+      "gold": [
+        "LF-1009_loan_agreement.pdf p.1",
+        "LF-1009_title_commitment.pdf p.1"
+      ],
+      "correct": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "citation_page_accuracy": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.75,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g027",
+      "type": "unanswerable",
+      "question": "What is the capital of France?",
+      "no_answer": true,
+      "answer": "I couldn't find sufficient evidence in the uploaded documents.",
+      "confidence": 0.0,
+      "latency_ms": 24.45,
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "g028",
+      "type": "unanswerable",
+      "question": "Who won the 2018 FIFA World Cup?",
+      "no_answer": true,
+      "answer": "I couldn't find sufficient evidence in the uploaded documents.",
+      "confidence": 0.0,
+      "latency_ms": 29.46,
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "g029",
+      "type": "unanswerable",
+      "question": "What is the current national average 30-year mortgage rate this week?",
+      "no_answer": true,
+      "answer": "I couldn't find sufficient evidence in the uploaded documents.",
+      "confidence": 0.2511,
+      "latency_ms": 35.99,
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "g030",
+      "type": "unanswerable",
+      "question": "What is the borrower's monthly HOA fee for LF-1001?",
+      "no_answer": true,
+      "answer": "I couldn't find sufficient evidence in the uploaded documents.",
+      "confidence": 0.1758,
+      "latency_ms": 38.55,
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "g031",
+      "type": "unanswerable",
+      "question": "What is the flood zone designation for LF-1003?",
+      "no_answer": true,
+      "answer": "I couldn't find sufficient evidence in the uploaded documents.",
+      "confidence": 0.1008,
+      "latency_ms": 34.95,
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "g032",
+      "type": "unanswerable",
+      "question": "What is the borrower's annual salary for LF-1006?",
+      "no_answer": true,
+      "answer": "I couldn't find sufficient evidence in the uploaded documents.",
+      "confidence": 0.1705,
+      "latency_ms": 49.26,
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "g033",
+      "type": "unanswerable",
+      "question": "Who is the listing real estate agent for LF-1004?",
+      "no_answer": false,
+      "answer": "Under the Real Estate Settlement Procedures Act (RESPA), 12 U.S.C. 2605, you are notified that the servicing of your loan may be assigned, sold, or transferred. Lender or its agent may make reasonable entries upon and inspections of the Property.",
+      "confidence": 0.6073,
+      "latency_ms": 73.57,
+      "citations": [
+        "LF-1004_respa_disclosures.pdf p.1",
+        "LF-1004_loan_agreement.pdf p.2"
+      ],
+      "gold": []
+    },
+    {
+      "id": "g034",
+      "type": "unanswerable",
+      "question": "What pet restrictions apply to the property in LF-1008?",
+      "no_answer": true,
+      "answer": "I couldn't find sufficient evidence in the uploaded documents.",
+      "confidence": 0.1354,
+      "latency_ms": 33.09,
+      "citations": [],
+      "gold": []
+    }
+  ],
+  "threshold_failures": []
+}

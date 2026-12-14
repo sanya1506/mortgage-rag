@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      LLM_PROVIDER: extractive
+      EMBEDDING_PROVIDER: hash
+      RERANKER: lexical
+      OCR_ENGINE: none
+      CITATION_ENTAILMENT: llm
+      PII_HASH_SALT: ci-salt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev,ui]"
+      - name: Lint
+        run: make lint
+      - name: Tests (coverage >= 80%)
+        run: make test
+      - name: Evaluation gate (fails if metrics drop below eval/thresholds.yaml)
+        run: make eval-offline
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: |
+            eval/report.md
+            eval/report.json
+            eval/benchmarks.md

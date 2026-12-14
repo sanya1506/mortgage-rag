@@ -1,0 +1,34 @@
+# CI fails if any metric falls below its floor (min) or above its ceiling (max).
+# "offline": deterministic key-free profile used in CI (regression gate, set just below observed values).
+# "production": targets for runs with real providers (LLM_PROVIDER=openai|ollama|gemini, EVAL_RAGAS_MODE=ragas).
+offline:
+  min:
+    answer_accuracy: 0.85
+    ragas.faithfulness: 0.90
+    ragas.answer_relevancy: 0.65
+    ragas.context_precision: 0.85
+    ragas.context_recall: 0.95
+    citation.citation_precision: 0.90
+    citation.citation_recall: 0.90
+    citation.page_accuracy: 0.90
+    no_answer.precision: 0.90
+    no_answer.recall: 0.80
+    retrieval.hybrid_rrf_rerank.hit@5: 0.95
+    retrieval.hybrid_rrf_rerank.hit@1: 0.90
+  max:
+    latency_ms.p95: 2000
+production:
+  min:
+    answer_accuracy: 0.90
+    ragas.faithfulness: 0.90
+    ragas.answer_relevancy: 0.80
+    ragas.context_precision: 0.80
+    ragas.context_recall: 0.90
+    citation.citation_precision: 0.90
+    citation.citation_recall: 0.85
+    citation.page_accuracy: 0.90
+    no_answer.precision: 0.90
+    no_answer.recall: 0.90
+    retrieval.hybrid_rrf_rerank.hit@5: 0.95
+  max:
+    latency_ms.p95: 8000
