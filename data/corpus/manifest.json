@@ -1,0 +1,1303 @@
+{
+  "seed": 7,
+  "poor_scan": "LF-1003/LF-1003_appraisal_addendum_scan.pdf",
+  "loan_files": [
+    {
+      "loan_file_id": "LF-1001",
+      "borrower": "Avery Whitfield",
+      "co_borrower": "Taylor Whitfield",
+      "ssn": "978-22-6991",
+      "loan_number": "7788220482",
+      "lender": "Northwind Home Lending, N.A.",
+      "servicer": "Northwind Home Lending, N.A.",
+      "title_company": "Granite Shield Title Insurance Company",
+      "appraiser": "Elena Voss, SRA (Cert. #RA-55821)",
+      "address": "100 Juniper Ridge Rd, Fairhaven, OR 97401",
+      "mortgage_type": "conventional_fixed",
+      "program": "Conventional Conforming 30-Year Fixed Rate",
+      "term_years": 30,
+      "is_arm": false,
+      "loan_amount": 531900,
+      "interest_rate": 6.237,
+      "monthly_payment": 3270.5,
+      "sale_price": 591000,
+      "appraised_value": 573000,
+      "credit_score": 612,
+      "dti": 24.0,
+      "ltv": 92.8,
+      "has_prepayment_penalty": false,
+      "prepayment_text": "Borrower has the right to make payments of principal at any time before they are due. Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "current",
+      "escrow_monthly": 318.28,
+      "title_policy_amount": 531900,
+      "note_date": "2019-01-15",
+      "maturity_date": "2049-01-01",
+      "first_payment_date": "2019-02-01",
+      "expected_risk_tier": "medium",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1001_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1001_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1001_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1001_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1001_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1001_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1001_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1001_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1001_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1001_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1001_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1001_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1001_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1001_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1001_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1001_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1001_loan_agreement.pdf",
+        "LF-1001_respa_disclosures.pdf",
+        "LF-1001_appraisal_report.pdf",
+        "LF-1001_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1002",
+      "borrower": "Jordan Brennan",
+      "co_borrower": null,
+      "ssn": "921-80-7955",
+      "loan_number": "7717933677",
+      "lender": "Bluestone Mortgage Company",
+      "servicer": "Meridian Servicing Corp.",
+      "title_company": "Harborline Title Guaranty Co.",
+      "appraiser": "Marcus Bell, Certified Residential (Cert. #CR-30917)",
+      "address": "137 Old Mill Ln, Millbrook, NC 27511",
+      "mortgage_type": "arm",
+      "program": "5/1 Adjustable Rate Mortgage (SOFR-indexed)",
+      "term_years": 30,
+      "is_arm": true,
+      "loan_amount": 740000,
+      "interest_rate": 5.465,
+      "monthly_payment": 4185.4,
+      "sale_price": 779000,
+      "appraised_value": 767000,
+      "credit_score": 707,
+      "dti": 23.9,
+      "ltv": 96.5,
+      "has_prepayment_penalty": true,
+      "prepayment_text": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "current",
+      "escrow_monthly": 825.72,
+      "title_policy_amount": 740000,
+      "note_date": "2020-02-15",
+      "maturity_date": "2050-02-01",
+      "first_payment_date": "2020-03-01",
+      "expected_risk_tier": "medium",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1002_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1002_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1002_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1002_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1002_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1002_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1002_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1002_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1002_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1002_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1002_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1002_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1002_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1002_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1002_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1002_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1002_loan_agreement.pdf",
+        "LF-1002_respa_disclosures.pdf",
+        "LF-1002_appraisal_report.pdf",
+        "LF-1002_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1003",
+      "borrower": "Morgan Vasquez-Hale",
+      "co_borrower": null,
+      "ssn": "938-15-3181",
+      "loan_number": "7748870700",
+      "lender": "Prairie Federal Savings Bank",
+      "servicer": "Keystone Loan Servicing LLC",
+      "title_company": "Granite Shield Title Insurance Company",
+      "appraiser": "Elena Voss, SRA (Cert. #RA-55821)",
+      "address": "174 Harbor View Dr, Lakewood Springs, CO 80226",
+      "mortgage_type": "fha",
+      "program": "FHA-Insured 30-Year Fixed Rate",
+      "term_years": 30,
+      "is_arm": false,
+      "loan_amount": 372500,
+      "interest_rate": 6.693,
+      "monthly_payment": 2401.93,
+      "sale_price": 386000,
+      "appraised_value": 374000,
+      "credit_score": 701,
+      "dti": 23.3,
+      "ltv": 99.6,
+      "has_prepayment_penalty": false,
+      "prepayment_text": "Borrower has the right to make payments of principal at any time before they are due. Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "current",
+      "escrow_monthly": 556.63,
+      "title_policy_amount": 372500,
+      "note_date": "2021-03-15",
+      "maturity_date": "2051-03-01",
+      "first_payment_date": "2021-04-01",
+      "expected_risk_tier": "medium",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1003_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1003_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1003_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1003_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1003_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1003_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1003_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1003_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1003_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1003_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1003_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1003_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1003_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1003_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1003_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1003_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1003_loan_agreement.pdf",
+        "LF-1003_respa_disclosures.pdf",
+        "LF-1003_appraisal_report.pdf",
+        "LF-1003_title_commitment.pdf",
+        "LF-1003_appraisal_addendum_scan.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1004",
+      "borrower": "Riley Marchetti",
+      "co_borrower": "Harper Marchetti",
+      "ssn": "984-83-4078",
+      "loan_number": "7759982352",
+      "lender": "Northwind Home Lending, N.A.",
+      "servicer": "Northwind Home Lending, N.A.",
+      "title_company": "Harborline Title Guaranty Co.",
+      "appraiser": "Marcus Bell, Certified Residential (Cert. #CR-30917)",
+      "address": "211 Cedar Hollow Ct, Riverton, TX 75034",
+      "mortgage_type": "va",
+      "program": "VA-Guaranteed 30-Year Fixed Rate",
+      "term_years": 30,
+      "is_arm": false,
+      "loan_amount": 813000,
+      "interest_rate": 6.651,
+      "monthly_payment": 5219.71,
+      "sale_price": 813000,
+      "appraised_value": 788000,
+      "credit_score": 774,
+      "dti": 26.9,
+      "ltv": 103.2,
+      "has_prepayment_penalty": false,
+      "prepayment_text": "Borrower has the right to make payments of principal at any time before they are due. Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "delinquent",
+      "escrow_monthly": 344.3,
+      "title_policy_amount": 813000,
+      "note_date": "2022-04-15",
+      "maturity_date": "2052-04-01",
+      "first_payment_date": "2022-05-01",
+      "expected_risk_tier": "high",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1004_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1004_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1004_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1004_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1004_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1004_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1004_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1004_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1004_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1004_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1004_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1004_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1004_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1004_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1004_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1004_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1004_loan_agreement.pdf",
+        "LF-1004_respa_disclosures.pdf",
+        "LF-1004_appraisal_report.pdf",
+        "LF-1004_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1005",
+      "borrower": "Casey Nakamura",
+      "co_borrower": null,
+      "ssn": "964-50-8628",
+      "loan_number": "7788592782",
+      "lender": "Bluestone Mortgage Company",
+      "servicer": "Meridian Servicing Corp.",
+      "title_company": "Granite Shield Title Insurance Company",
+      "appraiser": "Elena Voss, SRA (Cert. #RA-55821)",
+      "address": "248 Maple Crest Ave, Ashford, GA 30092",
+      "mortgage_type": "jumbo",
+      "program": "Jumbo Non-Conforming 30-Year Fixed Rate",
+      "term_years": 30,
+      "is_arm": false,
+      "loan_amount": 1366100,
+      "interest_rate": 6.798,
+      "monthly_payment": 8904.13,
+      "sale_price": 1438000,
+      "appraised_value": 1420000,
+      "credit_score": 727,
+      "dti": 40.4,
+      "ltv": 96.2,
+      "has_prepayment_penalty": true,
+      "prepayment_text": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "paid_off",
+      "escrow_monthly": 889.47,
+      "title_policy_amount": 1366100,
+      "note_date": "2023-05-15",
+      "maturity_date": "2053-05-01",
+      "first_payment_date": "2023-06-01",
+      "expected_risk_tier": "medium",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1005_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1005_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1005_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1005_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1005_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1005_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1005_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1005_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1005_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1005_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1005_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1005_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1005_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1005_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1005_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1005_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1005_loan_agreement.pdf",
+        "LF-1005_respa_disclosures.pdf",
+        "LF-1005_appraisal_report.pdf",
+        "LF-1005_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1006",
+      "borrower": "Quinn Okonkwo",
+      "co_borrower": null,
+      "ssn": "920-83-5919",
+      "loan_number": "7780490681",
+      "lender": "Prairie Federal Savings Bank",
+      "servicer": "Keystone Loan Servicing LLC",
+      "title_company": "Harborline Title Guaranty Co.",
+      "appraiser": "Marcus Bell, Certified Residential (Cert. #CR-30917)",
+      "address": "285 Stonebridge Way, Brookfield, WI 53005",
+      "mortgage_type": "balloon",
+      "program": "7-Year Balloon Mortgage (30-Year Amortization)",
+      "term_years": 7,
+      "is_arm": false,
+      "loan_amount": 567000,
+      "interest_rate": 7.236,
+      "monthly_payment": 3862.56,
+      "sale_price": 630000,
+      "appraised_value": 630000,
+      "credit_score": 778,
+      "dti": 43.1,
+      "ltv": 90.0,
+      "has_prepayment_penalty": true,
+      "prepayment_text": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
+      "has_balloon": true,
+      "balloon_amount": 518674,
+      "balloon_due": "2031-06-01",
+      "loan_status": "current",
+      "escrow_monthly": 606.78,
+      "title_policy_amount": 567000,
+      "note_date": "2024-06-15",
+      "maturity_date": "2031-06-01",
+      "first_payment_date": "2024-07-01",
+      "expected_risk_tier": "medium",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1006_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1006_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1006_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1006_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1006_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1006_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1006_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1006_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1006_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1006_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1006_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1006_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1006_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1006_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1006_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1006_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1006_loan_agreement.pdf",
+        "LF-1006_respa_disclosures.pdf",
+        "LF-1006_appraisal_report.pdf",
+        "LF-1006_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1007",
+      "borrower": "Taylor Castellanos",
+      "co_borrower": "Avery Castellanos",
+      "ssn": "963-31-6604",
+      "loan_number": "7730399018",
+      "lender": "Northwind Home Lending, N.A.",
+      "servicer": "Northwind Home Lending, N.A.",
+      "title_company": "Granite Shield Title Insurance Company",
+      "appraiser": "Elena Voss, SRA (Cert. #RA-55821)",
+      "address": "322 Willow Bend Blvd, Clearwater Bay, FL 33765",
+      "mortgage_type": "conventional_fixed",
+      "program": "Conventional Conforming 30-Year Fixed Rate",
+      "term_years": 30,
+      "is_arm": false,
+      "loan_amount": 458200,
+      "interest_rate": 5.97,
+      "monthly_payment": 2738.31,
+      "sale_price": 611000,
+      "appraised_value": 641000,
+      "credit_score": 618,
+      "dti": 25.2,
+      "ltv": 75.0,
+      "has_prepayment_penalty": false,
+      "prepayment_text": "Borrower has the right to make payments of principal at any time before they are due. Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "default",
+      "escrow_monthly": 895.96,
+      "title_policy_amount": 458200,
+      "note_date": "2019-07-15",
+      "maturity_date": "2049-07-01",
+      "first_payment_date": "2019-08-01",
+      "expected_risk_tier": "high",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1007_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1007_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1007_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1007_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1007_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1007_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1007_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1007_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1007_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1007_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1007_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1007_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1007_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1007_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1007_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1007_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1007_loan_agreement.pdf",
+        "LF-1007_respa_disclosures.pdf",
+        "LF-1007_appraisal_report.pdf",
+        "LF-1007_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1008",
+      "borrower": "Rowan Prescott",
+      "co_borrower": null,
+      "ssn": "950-53-6737",
+      "loan_number": "7789774974",
+      "lender": "Bluestone Mortgage Company",
+      "servicer": "Meridian Servicing Corp.",
+      "title_company": "Harborline Title Guaranty Co.",
+      "appraiser": "Marcus Bell, Certified Residential (Cert. #CR-30917)",
+      "address": "359 Larkspur St, Pinecrest, AZ 85254",
+      "mortgage_type": "arm",
+      "program": "5/1 Adjustable Rate Mortgage (SOFR-indexed)",
+      "term_years": 30,
+      "is_arm": true,
+      "loan_amount": 656400,
+      "interest_rate": 7.161,
+      "monthly_payment": 4438.25,
+      "sale_price": 691000,
+      "appraised_value": 666000,
+      "credit_score": 746,
+      "dti": 43.3,
+      "ltv": 98.6,
+      "has_prepayment_penalty": false,
+      "prepayment_text": "Borrower has the right to make payments of principal at any time before they are due. Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "current",
+      "escrow_monthly": 607.81,
+      "title_policy_amount": 656400,
+      "note_date": "2020-08-15",
+      "maturity_date": "2050-08-01",
+      "first_payment_date": "2020-09-01",
+      "expected_risk_tier": "medium",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1008_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1008_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1008_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1008_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1008_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1008_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1008_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1008_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1008_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1008_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1008_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1008_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1008_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1008_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1008_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1008_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1008_loan_agreement.pdf",
+        "LF-1008_respa_disclosures.pdf",
+        "LF-1008_appraisal_report.pdf",
+        "LF-1008_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1009",
+      "borrower": "Emerson Delacroix",
+      "co_borrower": null,
+      "ssn": "995-18-1994",
+      "loan_number": "7751554798",
+      "lender": "Prairie Federal Savings Bank",
+      "servicer": "Keystone Loan Servicing LLC",
+      "title_company": "Granite Shield Title Insurance Company",
+      "appraiser": "Elena Voss, SRA (Cert. #RA-55821)",
+      "address": "396 Granite Falls Dr, Summit Hill, PA 19380",
+      "mortgage_type": "fha",
+      "program": "FHA-Insured 30-Year Fixed Rate",
+      "term_years": 30,
+      "is_arm": false,
+      "loan_amount": 701600,
+      "interest_rate": 7.35,
+      "monthly_payment": 4833.83,
+      "sale_price": 727000,
+      "appraised_value": 709000,
+      "credit_score": 669,
+      "dti": 34.8,
+      "ltv": 99.0,
+      "has_prepayment_penalty": true,
+      "prepayment_text": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "current",
+      "escrow_monthly": 707.11,
+      "title_policy_amount": 701600,
+      "note_date": "2021-09-15",
+      "maturity_date": "2051-09-01",
+      "first_payment_date": "2021-10-01",
+      "expected_risk_tier": "medium",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1009_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1009_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1009_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1009_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1009_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1009_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1009_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1009_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1009_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1009_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1009_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1009_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1009_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1009_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1009_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1009_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1009_loan_agreement.pdf",
+        "LF-1009_respa_disclosures.pdf",
+        "LF-1009_appraisal_report.pdf",
+        "LF-1009_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1010",
+      "borrower": "Harper Abernathy",
+      "co_borrower": "Riley Abernathy",
+      "ssn": "969-55-3753",
+      "loan_number": "7791996233",
+      "lender": "Northwind Home Lending, N.A.",
+      "servicer": "Northwind Home Lending, N.A.",
+      "title_company": "Harborline Title Guaranty Co.",
+      "appraiser": "Marcus Bell, Certified Residential (Cert. #CR-30917)",
+      "address": "433 Sycamore Pl, Westbury, OH 43017",
+      "mortgage_type": "va",
+      "program": "VA-Guaranteed 30-Year Fixed Rate",
+      "term_years": 30,
+      "is_arm": false,
+      "loan_amount": 957000,
+      "interest_rate": 7.042,
+      "monthly_payment": 6393.96,
+      "sale_price": 957000,
+      "appraised_value": 962000,
+      "credit_score": 771,
+      "dti": 31.4,
+      "ltv": 100.0,
+      "has_prepayment_penalty": false,
+      "prepayment_text": "Borrower has the right to make payments of principal at any time before they are due. Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "has_balloon": true,
+      "balloon_amount": 822034,
+      "balloon_due": "2032-01-01",
+      "loan_status": "delinquent",
+      "escrow_monthly": 357.28,
+      "title_policy_amount": 957000,
+      "note_date": "2022-01-15",
+      "maturity_date": "2032-01-01",
+      "first_payment_date": "2022-02-01",
+      "expected_risk_tier": "high",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1010_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1010_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1010_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1010_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1010_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1010_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1010_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1010_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1010_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1010_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1010_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1010_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1010_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1010_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1010_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1010_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1010_loan_agreement.pdf",
+        "LF-1010_respa_disclosures.pdf",
+        "LF-1010_appraisal_report.pdf",
+        "LF-1010_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1011",
+      "borrower": "Sawyer Lindqvist",
+      "co_borrower": null,
+      "ssn": "973-20-3725",
+      "loan_number": "7770288912",
+      "lender": "Bluestone Mortgage Company",
+      "servicer": "Meridian Servicing Corp.",
+      "title_company": "Granite Shield Title Insurance Company",
+      "appraiser": "Elena Voss, SRA (Cert. #RA-55821)",
+      "address": "470 Bluebell Ter, Elm Grove, MN 55347",
+      "mortgage_type": "jumbo",
+      "program": "Jumbo Non-Conforming 30-Year Fixed Rate",
+      "term_years": 30,
+      "is_arm": false,
+      "loan_amount": 1134900,
+      "interest_rate": 7.096,
+      "monthly_payment": 7623.83,
+      "sale_price": 1261000,
+      "appraised_value": 1261000,
+      "credit_score": 701,
+      "dti": 32.6,
+      "ltv": 90.0,
+      "has_prepayment_penalty": true,
+      "prepayment_text": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
+      "has_balloon": false,
+      "balloon_amount": null,
+      "balloon_due": null,
+      "loan_status": "current",
+      "escrow_monthly": 545.09,
+      "title_policy_amount": 1134900,
+      "note_date": "2023-02-15",
+      "maturity_date": "2053-02-01",
+      "first_payment_date": "2023-03-01",
+      "expected_risk_tier": "low",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1011_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1011_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1011_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1011_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1011_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1011_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1011_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1011_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1011_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1011_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1011_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1011_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1011_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1011_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1011_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1011_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1011_loan_agreement.pdf",
+        "LF-1011_respa_disclosures.pdf",
+        "LF-1011_appraisal_report.pdf",
+        "LF-1011_title_commitment.pdf"
+      ]
+    },
+    {
+      "loan_file_id": "LF-1012",
+      "borrower": "Logan Hargrove",
+      "co_borrower": null,
+      "ssn": "955-97-7233",
+      "loan_number": "7740970943",
+      "lender": "Prairie Federal Savings Bank",
+      "servicer": "Keystone Loan Servicing LLC",
+      "title_company": "Harborline Title Guaranty Co.",
+      "appraiser": "Marcus Bell, Certified Residential (Cert. #CR-30917)",
+      "address": "507 Foxglove Cir, Bayside, CA 94402",
+      "mortgage_type": "balloon",
+      "program": "7-Year Balloon Mortgage (30-Year Amortization)",
+      "term_years": 7,
+      "is_arm": false,
+      "loan_amount": 408000,
+      "interest_rate": 7.41,
+      "monthly_payment": 2827.69,
+      "sale_price": 544000,
+      "appraised_value": 532000,
+      "credit_score": 671,
+      "dti": 41.1,
+      "ltv": 76.7,
+      "has_prepayment_penalty": false,
+      "prepayment_text": "Borrower has the right to make payments of principal at any time before they are due. Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
+      "has_balloon": true,
+      "balloon_amount": 374192,
+      "balloon_due": "2031-03-01",
+      "loan_status": "current",
+      "escrow_monthly": 379.61,
+      "title_policy_amount": 408000,
+      "note_date": "2024-03-15",
+      "maturity_date": "2031-03-01",
+      "first_payment_date": "2024-04-01",
+      "expected_risk_tier": "medium",
+      "pages": {
+        "prepayment": {
+          "filename": "LF-1012_loan_agreement.pdf",
+          "page": 2
+        },
+        "balloon": {
+          "filename": "LF-1012_loan_agreement.pdf",
+          "page": 2
+        },
+        "loan_amount": {
+          "filename": "LF-1012_loan_agreement.pdf",
+          "page": 1
+        },
+        "interest": {
+          "filename": "LF-1012_loan_agreement.pdf",
+          "page": 1
+        },
+        "payments": {
+          "filename": "LF-1012_loan_agreement.pdf",
+          "page": 1
+        },
+        "escrow_agreement": {
+          "filename": "LF-1012_loan_agreement.pdf",
+          "page": 2
+        },
+        "underwriting": {
+          "filename": "LF-1012_loan_agreement.pdf",
+          "page": 2
+        },
+        "late_charge": {
+          "filename": "LF-1012_loan_agreement.pdf",
+          "page": 1
+        },
+        "servicing": {
+          "filename": "LF-1012_respa_disclosures.pdf",
+          "page": 1
+        },
+        "escrow_respa": {
+          "filename": "LF-1012_respa_disclosures.pdf",
+          "page": 1
+        },
+        "affiliated": {
+          "filename": "LF-1012_respa_disclosures.pdf",
+          "page": 1
+        },
+        "status": {
+          "filename": "LF-1012_respa_disclosures.pdf",
+          "page": 1
+        },
+        "contract_price": {
+          "filename": "LF-1012_appraisal_report.pdf",
+          "page": 1
+        },
+        "appraised_value": {
+          "filename": "LF-1012_appraisal_report.pdf",
+          "page": 1
+        },
+        "title_amount": {
+          "filename": "LF-1012_title_commitment.pdf",
+          "page": 1
+        },
+        "title_exceptions": {
+          "filename": "LF-1012_title_commitment.pdf",
+          "page": 1
+        }
+      },
+      "files": [
+        "LF-1012_loan_agreement.pdf",
+        "LF-1012_respa_disclosures.pdf",
+        "LF-1012_appraisal_report.pdf",
+        "LF-1012_title_commitment.pdf"
+      ]
+    }
+  ]
+}

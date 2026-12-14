@@ -1,0 +1,103 @@
+"""Runtime configuration. Read from environment variables only (no config files, no secrets in code)."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+LLMProvider = Literal["openai", "ollama", "gemini", "extractive"]
+EmbeddingProvider = Literal["openai", "bge", "hash"]
+RerankerName = Literal["cohere", "cross_encoder", "lexical", "none"]
+VectorDBName = Literal["chroma", "weaviate"]
+OCREngineName = Literal["tesseract", "textract", "none"]
+
+DEFAULT_EMBEDDING_MODELS: dict[str, str] = {
+    "openai": "text-embedding-ada-002",
+    "bge": "BAAI/bge-large-en-v1.5",
+    "hash": "hash-384-v1",
+}
+DEFAULT_LLM_MODELS: dict[str, str] = {
+    "openai": "gpt-4-turbo",
+    "ollama": "llama3",
+    "gemini": "gemini-pro",
+    "extractive": "extractive-v1",
+}
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="", case_sensitive=False, extra="ignore")
+
+    # Providers
+    llm_provider: LLMProvider = "openai"
+    llm_model: str | None = None
+    llm_temperature: float = 0.0
+    ollama_base_url: str = "http://localhost:11434"
+    embedding_provider: EmbeddingProvider = "openai"
+    embedding_model: str | None = None
+    vector_db: VectorDBName = "chroma"
+    weaviate_url: str = "http://localhost:8080"
+    reranker: RerankerName = "cohere"
+    cohere_rerank_model: str = "rerank-english-v3.0"
+    cross_encoder_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    nli_model: str = "cross-encoder/nli-deberta-v3-small"
+
+    # Storage
+    data_dir: Path = Path("data/index")
+    log_dir: Path = Path("data/logs")
+
+    # OCR quality gate
+    ocr_engine: OCREngineName = "tesseract"
+    ocr_min_page_conf: float = Field(0.70, ge=0, le=1)
+    ocr_min_doc_conf: float = Field(0.80, ge=0, le=1)
+    native_text_min_chars: int = 40
+
+    # Chunking / retrieval
+    chunk_size: int = 900
+    chunk_overlap: int = 120
+    dense_top_k: int = 20
+    sparse_top_k: int = 20
+    rrf_k: int = 60
+    rerank_top_n: int = 20
+    final_top_k: int = 5
+    retrieval_min_score: float = Field(0.35, ge=0, le=1)
+
+    # Citations
+    citation_policy: Literal["strip", "flag"] = "strip"
+    citation_min_quote_score: float = 85.0
+    citation_entailment: Literal["llm", "nli", "lexical", "off"] = "llm"
+
+    # Logging / privacy
+    log_include_chunk_text: bool = False
+    pii_mode: Literal["hash", "redact"] = "hash"
+    pii_hash_salt: str = "change-me"
+    log_retention_days: int = 90
+    prompt_version: str = "qa-v1"
+
+    @property
+    def resolved_llm_model(self) -> str:
+        return self.llm_model or DEFAULT_LLM_MODELS[self.llm_provider]
+
+    @property
+    def resolved_embedding_model(self) -> str:
+        return self.embedding_model or DEFAULT_EMBEDDING_MODELS[self.embedding_provider]
+
+    @property
+    def db_path(self) -> Path:
+        return self.data_dir / "rag.db"
+
+    @property
+    def chroma_path(self) -> Path:
+        return self.data_dir / "chroma"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()
+
+
+def reset_settings_cache() -> None:
+    get_settings.cache_clear()
