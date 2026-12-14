@@ -75,20 +75,24 @@ class LexicalReranker:
         w = max(self.idf(term), 0.05)
         return w if self.known(term) else 2.0 * w
 
-    def score(self, query: str, text: str) -> float:
-        q = query_terms(query)
-        if not q:
+    def _weights(self, query: str) -> dict[str, float]:
+        return {t: self.weight(t) for t in query_terms(query)}
+
+    def score(self, query: str, text: str, weights: dict[str, float] | None = None) -> float:
+        weights = weights if weights is not None else self._weights(query)
+        if not weights:
             return 0.0
+        q = list(weights)
         toks = terms(text)
         tset = set(toks)
-        weights = {t: self.weight(t) for t in q}
         coverage = sum(w for t, w in weights.items() if t in tset) / sum(weights.values())
-        qb = {(a, b) for a, b in itertools.pairwise(q)}
+        qb = set(itertools.pairwise(q))
         bigram = len(qb & set(itertools.pairwise(toks))) / len(qb) if qb else coverage
         return round(min(1.0, 0.85 * coverage + 0.15 * bigram), 4)
 
     def rerank(self, query: str, docs: list[tuple[str, str]], top_k: int) -> list[tuple[str, float]]:
-        scored = [(cid, self.score(query, t)) for cid, t in docs]
+        weights = self._weights(query)
+        scored = [(cid, self.score(query, t, weights)) for cid, t in docs]
         return sorted(scored, key=lambda x: -x[1])[:top_k]
 
 

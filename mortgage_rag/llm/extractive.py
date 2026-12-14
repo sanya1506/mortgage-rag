@@ -106,24 +106,44 @@ class ExtractiveChatModel(BaseChatModel):
         }
 
     def _task_qa(self, human: str) -> dict[str, Any]:
+        """Greedy evidence cover: add sentences (preferring other passages) until the question is covered."""
         question = _field(human, "QUESTION")
         blocks = list(BLOCK_RE.finditer(human))
         q = query_terms(question)
         ranked = self._ranked_sentences(q, blocks)
-        if not ranked or ranked[0][4] < self.min_coverage:
+        if not ranked or not q:
             return {"answer": NO_ANSWER_TEXT, "insufficient_evidence": True, "citations": []}
-        score, bi, si, best, _ = ranked[0]
-        sents = split_sentences(blocks[bi]["text"])
-        answer = [best]
-        if si + 1 < len(sents) and not sents[si + 1].startswith("|") and _coverage(q, sents[si + 1]) > 0:
-            answer.append(sents[si + 1])
-        cites = [self._cite(blocks[bi], best[: self.max_quote])]
-        # second supporting passage from a different chunk, if comparably strong
-        for s2, b2, _, sent2, full2 in ranked[1:]:
-            if b2 != bi and full2 >= self.min_coverage and s2 >= score - 0.15:
-                answer.append(sent2)
-                cites.append(self._cite(blocks[b2], sent2[: self.max_quote]))
+
+        def covered(bi: int, sent: str) -> set[str]:
+            b = blocks[bi]
+            t = set(terms(f"{b['file'].replace('_', ' ')} {b['sec']} {sent}"))
+            return {x for x in q if x in t}
+
+        chosen: list[tuple[int, int, str]] = []
+        union: set[str] = set()
+        for _, bi, si, sent, _full in ranked:
+            gain = covered(bi, sent) - union
+            if chosen and (not gain or any(c[0] == bi for c in chosen)):
+                continue
+            chosen.append((bi, si, sent))
+            union |= covered(bi, sent)
+            if len(union) / len(q) >= self.min_coverage or len(chosen) == 3:
                 break
+        if len(union) / len(q) < self.min_coverage:
+            return {"answer": NO_ANSWER_TEXT, "insufficient_evidence": True, "citations": []}
+        answer: list[str] = []
+        cites = []
+        for n, (bi, si, sent) in enumerate(chosen):
+            answer.append(sent)
+            sents = split_sentences(blocks[bi]["text"])
+            if (
+                n == 0
+                and si + 1 < len(sents)
+                and not sents[si + 1].startswith("|")
+                and _coverage(q, sents[si + 1]) > 0
+            ):
+                answer.append(sents[si + 1])
+            cites.append(self._cite(blocks[bi], sent[: self.max_quote]))
         return {"answer": " ".join(answer), "insufficient_evidence": False, "citations": cites}
 
     def _task_judge(self, human: str) -> dict[str, Any]:

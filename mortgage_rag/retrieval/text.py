@@ -182,7 +182,7 @@ QUERY_META = frozenset(
 )
 
 
-_SUFFIXES = ("ings", "ing", "ers", "er", "ied", "ies", "ed", "es", "ly", "al", "s")
+_SUFFIXES = ("ings", "ing", "ers", "er", "ied", "ies", "ed", "es", "ly", "al", "s", "e")
 
 
 def stem(tok: str) -> str:
@@ -204,7 +204,10 @@ def terms(text: str) -> list[str]:
 def query_terms(text: str) -> list[str]:
     text = re.sub(r"\bLF-\d+\b", " ", text, flags=re.I)
     seen: list[str] = []
-    for t in terms(text):
+    for raw in _TOKEN.findall(text.lower()):
+        if raw in STOPWORDS or raw in QUERY_META:
+            continue
+        t = stem(raw)
         if t not in QUERY_META and t not in seen:
             seen.append(t)
     return seen

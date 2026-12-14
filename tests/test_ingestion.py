@@ -68,6 +68,9 @@ def test_loader_headings_tables_and_footer(corpus_dir):
     assert all("Page " not in p.text.splitlines()[-1] for p in pages)  # footers stripped
     table_pages = [p for p in pages if p.n_tables]
     assert table_pages and "| No. | Payment | Principal | Interest | Balance |" in table_pages[0].text
+    assert "| 1 | $4,185.40 |" in table_pages[0].text
+    no_tables = load_pdf(corpus_dir / "LF-1002" / "LF-1002_loan_agreement.pdf", table_extractor="none")
+    assert not any(p.n_tables for p in no_tables)
     for p in pages:
         for off, title in p.headings:
             assert p.text[off : off + len(title)] == title

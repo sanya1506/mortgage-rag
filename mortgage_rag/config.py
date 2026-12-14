@@ -56,6 +56,8 @@ class Settings(BaseSettings):
     ocr_min_page_conf: float = Field(0.70, ge=0, le=1)
     ocr_min_doc_conf: float = Field(0.80, ge=0, le=1)
     native_text_min_chars: int = 40
+    # Table extraction: pdfplumber (default) | none (skip tables, faster ingestion)
+    table_extractor: Literal["pdfplumber", "none"] = "pdfplumber"
 
     # Chunking / retrieval
     chunk_size: int = 900

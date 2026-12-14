@@ -88,20 +88,30 @@ def _native_lines(page: pymupdf.Page) -> list[Line]:
     return out
 
 
-def _tables(
-    pdf_path: Path, page_index: int
-) -> list[tuple[tuple[float, float, float, float], list[list[str]]]]:
+TableList = list[tuple[tuple[float, float, float, float], list[list[str]]]]
+
+
+def _clean_rows(raw: list[list[str | None]]) -> list[list[str]]:
+    rows = [[normalize_line(c or "") for c in row] for row in raw]
+    return [r for r in rows if any(r)]
+
+
+def _tables(pdf_path: Path, page_indices: list[int], extractor: str = "pdfplumber") -> dict[int, TableList]:
+    """pdfplumber table extraction for the given 0-based pages (file opened once); extractor="none" skips."""
+    if not page_indices or extractor == "none":
+        return {}
     import pdfplumber
 
-    with pdfplumber.open(str(pdf_path), pages=[page_index + 1]) as pdf:
-        page = pdf.pages[0]
-        out = []
-        for t in page.find_tables():
-            rows = [[normalize_line(c or "") for c in row] for row in t.extract()]
-            rows = [r for r in rows if any(r)]
-            if rows:
-                out.append((t.bbox, rows))
-        return out
+    out: dict[int, TableList] = {}
+    with pdfplumber.open(str(pdf_path), pages=[i + 1 for i in page_indices]) as pdf:
+        for idx, page in zip(page_indices, pdf.pages, strict=True):
+            found = []
+            for t in page.find_tables():
+                rows = _clean_rows(t.extract())
+                if rows:
+                    found.append((t.bbox, rows))
+            out[idx] = found
+    return out
 
 
 def _merge_tables(
@@ -151,27 +161,30 @@ def load_pdf(
     native_text_min_chars: int = 40,
     extract_tables: bool = True,
     ocr_dpi: int = 300,
+    table_extractor: str = "pdfplumber",
 ) -> list[PageText]:
     ocr = ocr or NoOCR()
     pages_lines: list[list[Line]] = []
     meta: list[tuple[SourceType, float | None, int, str | None]] = []
+    table_pages: list[int] = []
     with pymupdf.open(str(path)) as doc:
         for idx, page in enumerate(doc):
             lines = _native_lines(page)
             n_chars = sum(len(ln.text) for ln in lines)
             if n_chars >= native_text_min_chars:
-                n_tables = 0
                 if extract_tables and len(page.get_drawings()) >= 8:
-                    tables = _tables(path, idx)
-                    n_tables = len(tables)
-                    lines = _merge_tables(lines, tables)
+                    table_pages.append(idx)
                 pages_lines.append(lines)
-                meta.append((SourceType.NATIVE_TEXT, None, n_tables, None))
+                meta.append((SourceType.NATIVE_TEXT, None, 0, None))
             else:
                 png = page.get_pixmap(dpi=ocr_dpi).tobytes("png")
                 res = ocr.ocr_png(png)
                 pages_lines.append(_ocr_lines(res.text))
                 meta.append((SourceType.OCR, round(max(0.0, min(1.0, res.confidence)), 4), 0, res.note))
+    for idx, tables in _tables(path, table_pages, table_extractor).items():
+        pages_lines[idx] = _merge_tables(pages_lines[idx], tables)
+        src, conf, _, note = meta[idx]
+        meta[idx] = (src, conf, len(tables), note)
     repeating = find_repeating_lines([[ln.text for ln in pl] for pl in pages_lines])
     out: list[PageText] = []
     for i, (lines, (src, conf, n_tables, note)) in enumerate(zip(pages_lines, meta, strict=True)):

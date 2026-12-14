@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, TypeVar
+from typing import Any
 
 from langchain_core.exceptions import OutputParserException
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -13,8 +13,6 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 
 from mortgage_rag.schemas.answers import TokenUsage
-
-T = TypeVar("T", bound=BaseModel)
 
 
 @dataclass
@@ -32,7 +30,7 @@ def _usage(msg: Any) -> TokenUsage:
     )
 
 
-def invoke_structured(
+def invoke_structured[T: BaseModel](
     model: BaseChatModel, prompt: ChatPromptTemplate, schema: type[T], **variables: Any
 ) -> StructuredResult[T]:
     parser = PydanticOutputParser(pydantic_object=schema)

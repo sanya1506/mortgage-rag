@@ -11,7 +11,7 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("SSN", re.compile(r"\b\d{3}-\d{2}-\d{4}\b")),
     ("EMAIL", re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")),
     ("PHONE", re.compile(r"(?<!\d)(?:\(\d{3}\)\s?|\d{3}[-.\s])\d{3}[-.\s]\d{4}(?!\d)")),
-    ("ACCOUNT", re.compile(r"(?<![\d$,.])\d{8,17}(?![\d,.])")),
+    ("ACCOUNT", re.compile(r"(?<![\d$,.])\d{8,17}(?!\d|[,.]\d)")),
 ]
 HONORIFIC = re.compile(r"\b(?:Mr|Mrs|Ms|Dr|Miss)\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z'\-]+)?")
 _NAME = r"[A-Z][a-z]+(?:\s[A-Z]\.)?\s[A-Z][a-zA-Z'\-]+"

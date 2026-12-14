@@ -18,6 +18,7 @@ import pymupdf as fitz
 from PIL import Image, ImageFilter
 
 from mortgage_rag.synthetic.pdfwriter import FlowPDF
+from mortgage_rag.usecases.risk import risk_tier
 
 FIRST = [
     "Avery",
@@ -138,17 +139,6 @@ def _money(x: float) -> str:
 def _amort(principal: float, rate: float, years: int) -> float:
     r, n = rate / 100 / 12, years * 12
     return principal * r / (1 - (1 + r) ** -n)
-
-
-def risk_tier(credit: int, ltv: float, dti: float, balloon: bool, status: str) -> str:
-    """Rule-based risk tier shared by the generator (ground truth) and the classifier."""
-    points = 0
-    points += 2 if credit < 640 else 1 if credit < 700 else 0
-    points += 2 if ltv > 95 else 1 if ltv > 80 else 0
-    points += 2 if dti > 45 else 1 if dti > 36 else 0
-    points += 1 if balloon else 0
-    points += 3 if status in {"delinquent", "default"} else 0
-    return "high" if points >= 4 else "medium" if points >= 2 else "low"
 
 
 def make_facts(n_files: int = 12, seed: int = 7) -> list[LoanFacts]:

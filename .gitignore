@@ -11,3 +11,6 @@ data/index/
 data/logs/
 data/exports/
 *.egg-info/
+data/eval_index/
+data/uploads/
+.claude/

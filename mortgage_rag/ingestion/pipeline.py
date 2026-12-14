@@ -106,7 +106,9 @@ class IngestionPipeline:
         if existing:
             self._remove_index(document_id)
         try:
-            pages = load_pdf(path, self.ocr, self.s.native_text_min_chars)
+            pages = load_pdf(
+                path, self.ocr, self.s.native_text_min_chars, table_extractor=self.s.table_extractor
+            )
         except Exception as exc:  # corrupt / encrypted PDFs
             return self._fail(document_id, path, loan_file_id, sha, f"failed to parse PDF: {exc}", t0)
         dtype = document_type or detect_document_type(path.name, pages[0].text if pages else "")
@@ -161,7 +163,9 @@ class IngestionPipeline:
         document_id = self.store.resolve_review(review_id, "approved", reviewer)
         rec = self.store.get_document(document_id)
         assert rec is not None and rec.path
-        pages = load_pdf(Path(rec.path), self.ocr, self.s.native_text_min_chars)
+        pages = load_pdf(
+            Path(rec.path), self.ocr, self.s.native_text_min_chars, table_extractor=self.s.table_extractor
+        )
         log.info(
             "review approved",
             extra={"data": {"event": "review_approved", "document_id": document_id, "reviewer": reviewer}},

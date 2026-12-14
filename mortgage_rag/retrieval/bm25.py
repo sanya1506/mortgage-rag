@@ -50,13 +50,15 @@ class BM25Index:
         return len(self._ids)
 
     def idf(self, term: str) -> float:
-        """Smoothed IDF; terms unseen in the corpus get the maximum IDF."""
-        self._ensure()
+        """Smoothed IDF; terms unseen in the corpus get the maximum IDF. Uses the last built index."""
+        if self._version is None:
+            self._ensure()
         n = max(len(self._ids), 1)
         return math.log((n + 1) / (self._df.get(term, 0) + 0.5))
 
     def known(self, term: str) -> bool:
-        self._ensure()
+        if self._version is None:
+            self._ensure()
         return term in self._df
 
     def search(self, query: str, k: int, flt: SearchFilter | None = None) -> list[tuple[str, float]]:
