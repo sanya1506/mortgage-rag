@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "mortgage-rag"
 version = "0.1.0"
 description = "GenAI Document Q&A Chatbot for mortgage documents (RAG with LangChain)"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
   "pydantic>=2.6",
   "pydantic-settings>=2.2",
@@ -40,7 +40,7 @@ include = ["mortgage_rag*"]
 
 [tool.ruff]
 line-length = 110
-target-version = "py311"
+target-version = "py312"
 extend-exclude = ["data", ".venv"]
 
 [tool.ruff.lint]

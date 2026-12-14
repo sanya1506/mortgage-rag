@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import math
 import re
 
@@ -29,7 +30,7 @@ class HashEmbeddings(Embeddings):
     def _vec(self, text: str) -> list[float]:
         v = [0.0] * self.dim
         toks = tokenize(text)
-        feats = toks + [f"{a}_{b}" for a, b in zip(toks, toks[1:], strict=False)]
+        feats = toks + [f"{a}_{b}" for a, b in itertools.pairwise(toks)]
         for t in toks:
             if len(t) > 5:
                 feats.extend(t[i : i + 4] for i in range(len(t) - 3))

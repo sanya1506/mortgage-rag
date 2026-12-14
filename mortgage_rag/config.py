@@ -27,6 +27,8 @@ DEFAULT_LLM_MODELS: dict[str, str] = {
     "extractive": "extractive-v1",
 }
 
+DEFAULT_MIN_SCORES: dict[str, float] = {"cohere": 0.30, "cross_encoder": 0.40, "lexical": 0.60, "none": 0.0}
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="", case_sensitive=False, extra="ignore")
@@ -63,7 +65,8 @@ class Settings(BaseSettings):
     rrf_k: int = 60
     rerank_top_n: int = 20
     final_top_k: int = 5
-    retrieval_min_score: float = Field(0.35, ge=0, le=1)
+    # None -> per-reranker default (scores are normalised to [0,1] but distributions differ)
+    retrieval_min_score: float | None = Field(None, ge=0, le=1)
 
     # Citations
     citation_policy: Literal["strip", "flag"] = "strip"
@@ -84,6 +87,12 @@ class Settings(BaseSettings):
     @property
     def resolved_embedding_model(self) -> str:
         return self.embedding_model or DEFAULT_EMBEDDING_MODELS[self.embedding_provider]
+
+    @property
+    def resolved_min_score(self) -> float:
+        if self.retrieval_min_score is not None:
+            return self.retrieval_min_score
+        return DEFAULT_MIN_SCORES[self.reranker]
 
     @property
     def db_path(self) -> Path:
