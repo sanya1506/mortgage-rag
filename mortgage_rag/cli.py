@@ -55,6 +55,8 @@ def cmd_ask(a: argparse.Namespace) -> None:
         print(r.model_dump_json(indent=2))
         return
     print(r.answer)
+    if r.no_answer and r.scope_note:
+        print(f"  ({r.scope_note})")
     for i, c in enumerate(r.citations, 1):
         print(
             f"  [{i}] {c.filename} p.{c.page_number} {c.section_title or ''} verified={c.citation_verified}"

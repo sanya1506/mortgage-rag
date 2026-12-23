@@ -13,7 +13,7 @@ flowchart LR
   subgraph Ingestion
     A[PDFs] --> B[PyMuPDF text + font-based headings]
     B --> C[pdfplumber tables]
-    B -->|page without text layer| D[OCR: Tesseract / Textract]
+    B -->|page without text layer| D[OCR: RapidOCR bundled / Tesseract / Textract]
     C --> E[Clean & normalise]
     D --> E
     E --> F{OCR quality gate<br/>OCR_MIN_PAGE_CONF / OCR_MIN_DOC_CONF}
@@ -58,7 +58,24 @@ Fully local (no data leaves the host): set `LLM_PROVIDER=ollama`, `EMBEDDING_PRO
 `docker compose --profile local up` and `docker compose exec ollama ollama pull llama3`.
 Weaviate instead of Chroma: `VECTOR_DB=weaviate` and `docker compose --profile weaviate up`.
 
+### Adding your own documents
+
+Use **Add your own documents** on the Ask page (or the Ingest page), or the CLI
+(`python -m mortgage_rag.cli ingest path/to/folder --loan-file-id MY-DOCS`). Accepted: PDF, Word (.docx), text,
+Markdown and images; scans and photos are OCR'd. Each upload reports whether it became searchable; pages
+whose OCR confidence is too low go to the Review Queue instead. The assistant only answers from documents in
+its index: when it refuses, it says how many documents it searched and, if the question names a loan file
+that is missing or still in review, says so.
+
 ### Local, no API keys (offline profile)
+
+Windows, one command (indexes the sample corpus on first run, then opens http://localhost:8501):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run_app_offline.ps1
+```
+
+Or step by step:
 
 ```bash
 pip install -e ".[dev,ui]"
@@ -168,9 +185,15 @@ eval/             golden set, thresholds, reports
 - **Synthetic corpus.** Documents are short (1–7 pages) and regular; real 500-page loan files have scanned
   exhibits, handwriting, inconsistent headings, and multi-column layouts that heading detection will handle
   less well.
-- **OCR.** Tesseract is installed in the Docker image only. Without an OCR engine, image-only pages get
+- **OCR.** RapidOCR (ONNX, pip-installed, no system binary) is bundled and picked by `OCR_ENGINE=auto`
+  when Tesseract is absent; it handles clean scans and phone photos but not handwriting or very degraded
+  scans (the sample poor scan still goes to review, by design). Without any OCR engine, image-only pages get
   confidence 0 and go to the review queue (a safe failure). An approved low-confidence document is indexed
   with its OCR confidence in metadata, but answers are not further down-weighted.
+- **Formats.** PDF, Word (.docx), text/Markdown and images (PNG/JPG/TIFF/BMP) are accepted; non-PDF files
+  are converted to a PDF so they get page numbers, previews and the same pipeline. Legacy .doc, Excel and
+  e-mail files are rejected with a clear message. Word page numbers are those of the generated PDF, not of
+  Word's own layout.
 - **Docker/CI not executed here.** The Dockerfile, compose file and GitHub Actions workflow follow standard
   patterns but Docker was not available in the build environment.
 - **Scale.** BM25 is an in-memory index rebuilt when the corpus changes and SQLite is single-node — fine for

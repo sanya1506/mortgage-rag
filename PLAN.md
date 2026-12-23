@@ -87,6 +87,14 @@ Each milestone: `ruff check`, `pytest`, then a commit.
   values) and a `production` profile (targets for real-provider runs).
 - **Gradio** not built (optional in the brief).
 
+- **Uploads in any common format (post-M5).** Users could only add PDFs, and scans were unsearchable
+  without Tesseract. Now: `ingestion/convert.py` turns .docx/.txt/.md/images into a PDF (keeping headings),
+  the original stays beside it and citations name the original; `OCR_ENGINE=auto` falls back to bundled
+  RapidOCR. The upload box is on the Ask page too.
+- **Fixed document set is explicit.** Refusals keep the exact required sentence in `answer`; a separate
+  `scope_note` says how many documents/loan files were searched and whether a named loan file is missing
+  or still in review. Any workspace loan file id named in a question (not just `LF-####`) scopes the search.
+
 ## 8. Status
 
 All milestones M1-M5 complete: see README "Known limitations" for what was not verified in this environment.

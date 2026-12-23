@@ -123,7 +123,9 @@ class RAGService:
         top_k: int | None = None,
     ) -> RetrievalResult:
         top_k = top_k or self.s.final_top_k
-        flt = flt if flt is not None else scope_from_question(question)
+        detected, search_q = self.detect_scope(question)
+        flt = flt if flt is not None else detected
+        question = search_q or question  # loan file ids scope the search; they are not search terms
         t0 = time.perf_counter()
         cands = self.retriever.retrieve(
             question, self.s.rerank_top_n, flt, use_dense=use_dense, use_sparse=use_sparse
@@ -163,7 +165,8 @@ class RAGService:
     ) -> AnswerResult:
         t0 = time.perf_counter()
         qid = str(uuid.uuid4())
-        rr = self.retrieve(question, flt, top_k=top_k)
+        eff = flt if flt is not None else self.detect_scope(question)[0]
+        rr = self.retrieve(question, eff, top_k=top_k)
         result = AnswerResult(
             query_id=qid,
             question=question,
@@ -192,7 +195,7 @@ class RAGService:
             result.no_answer_reason = (
                 f"retrieval confidence {rr.confidence:.2f} below RETRIEVAL_MIN_SCORE {min_score:.2f}"
             )
-            return self._finish(result, t0, session_id, top_chunks, log)
+            return self._finish(result, t0, session_id, top_chunks, log, eff)
 
         blocks = [
             dict(
@@ -207,19 +210,23 @@ class RAGService:
         ]
         tg = time.perf_counter()
         gen = invoke_structured(
-            self.llm, qa_prompt, LLMAnswer, question=question, context=format_context(blocks)
+            self.llm,
+            qa_prompt,
+            LLMAnswer,
+            question=self._generation_question(question, eff),
+            context=format_context(blocks),
         )
         result.latency.generation_ms = round((time.perf_counter() - tg) * 1000, 2)
         result.tokens = gen.tokens
         if gen.value is None:
             result.no_answer_reason = gen.error
-            return self._finish(result, t0, session_id, top_chunks, log)
+            return self._finish(result, t0, session_id, top_chunks, log, eff)
         ans = gen.value
         if ans.insufficient_evidence or ans.answer.strip() == NO_ANSWER_TEXT or not ans.citations:
             result.no_answer_reason = (
                 "model reported insufficient evidence" if ans.citations == [] else "no citations"
             )
-            return self._finish(result, t0, session_id, top_chunks, log)
+            return self._finish(result, t0, session_id, top_chunks, log, eff)
 
         tv = time.perf_counter()
         verified = self.verifier.verify(ans.answer, ans.citations, top_chunks)
@@ -229,9 +236,9 @@ class RAGService:
         if not any(c.citation_verified for c in verified):
             result.citations = [] if self.s.citation_policy == "strip" else verified
             result.no_answer_reason = "no citation could be verified against the retrieved documents"
-            return self._finish(result, t0, session_id, top_chunks, log)
+            return self._finish(result, t0, session_id, top_chunks, log, eff)
         result.answer, result.citations, result.no_answer = ans.answer, verified, False
-        return self._finish(result, t0, session_id, top_chunks, log)
+        return self._finish(result, t0, session_id, top_chunks, log, eff)
 
     def _finish(
         self,
@@ -240,16 +247,74 @@ class RAGService:
         session_id: str | None,
         chunks: dict[str, tuple[str, ChunkMetadata]],
         log: bool,
+        scope: SearchFilter | None = None,
     ) -> AnswerResult:
         if r.no_answer:
             r.answer, r.citations = (
                 NO_ANSWER_TEXT,
                 [c for c in r.citations if self.s.citation_policy == "flag"],
             )
+            r.scope_note = self.scope_note(scope)
         r.latency.total_ms = round((time.perf_counter() - t0) * 1000, 2)
         if log and self.query_logger is not None:
             self.query_logger.log(r, session_id, {cid: t for cid, (t, _) in chunks.items()})
         return r
+
+    def detect_scope(self, question: str) -> tuple[SearchFilter | None, str]:
+        """Loan file ids named in the question (LF-#### or any id in this workspace, e.g. MY-DOCS),
+        and the question with those ids removed."""
+        known = {d.loan_file_id for d in self.store.list_documents()}
+        ids = [m.upper() for m in LOAN_ID_RE.findall(question)]
+        cleaned = LOAN_ID_RE.sub(" ", question)
+        for lf in sorted(known, key=len, reverse=True):
+            pat = re.compile(rf"(?<![\w-]){re.escape(lf)}(?![\w-])", re.I)
+            if pat.search(cleaned):
+                ids.append(lf.upper())
+                cleaned = pat.sub(" ", cleaned)
+        ids = list(dict.fromkeys(ids))
+        canon = {k.upper(): k for k in known}
+        scope = SearchFilter(loan_file_ids=tuple(canon.get(i, i) for i in ids)) if ids else None
+        return scope, " ".join(cleaned.split())
+
+    @staticmethod
+    def _generation_question(question: str, scope: SearchFilter | None) -> str:
+        """Workspace ids like MY-DOCS only scope the search (already applied); drop them from the question
+        the model sees so it is not asked to find the literal id in the passages. LF-#### ids are kept."""
+        if not scope:
+            return question
+        for lf in scope.loan_file_ids:
+            if not LOAN_ID_RE.fullmatch(lf):
+                question = re.sub(
+                    rf"\s*\b(?:for|in|from|of)?\s*(?<![\w-]){re.escape(lf)}(?![\w-])",
+                    "",
+                    question,
+                    flags=re.I,
+                )
+        return " ".join(question.split())
+
+    def scope_note(self, scope: SearchFilter | None = None) -> str:
+        """Tell the user what the assistant can search: only the documents ingested into this index."""
+        indexed = self.store.list_documents(status="indexed")
+        files = sorted({d.loan_file_id for d in indexed})
+        base = (
+            f"I only search the documents that have been added to this workspace: {len(indexed)} indexed "
+            f"document(s) across {len(files)} loan file(s). Add a document on the Ingest page (PDF, Word, "
+            "text or image) to make it searchable."
+        )
+        if not scope or not scope.loan_file_ids:
+            return base
+        missing = [lf for lf in scope.loan_file_ids if lf not in files]
+        notes = []
+        for lf in missing:
+            pending = [d for d in self.store.list_documents(loan_file_id=lf) if d.status != "indexed"]
+            if pending:
+                states = ", ".join(f"{d.filename} ({d.status})" for d in pending)
+                notes.append(f"{lf} has documents that are not searchable yet: {states}.")
+            else:
+                notes.append(f"{lf} is not among the indexed loan files.")
+        if not missing:
+            notes.append(f"Searched only {', '.join(scope.loan_file_ids)}.")
+        return " ".join(notes) + " " + base
 
     def feedback(self, query_id: str, rating: int, comment: str | None = None) -> None:
         if self.query_logger is None:

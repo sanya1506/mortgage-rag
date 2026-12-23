@@ -13,7 +13,7 @@ LLMProvider = Literal["openai", "ollama", "gemini", "extractive"]
 EmbeddingProvider = Literal["openai", "bge", "hash"]
 RerankerName = Literal["cohere", "cross_encoder", "lexical", "none"]
 VectorDBName = Literal["chroma", "weaviate"]
-OCREngineName = Literal["tesseract", "textract", "none"]
+OCREngineName = Literal["auto", "rapidocr", "tesseract", "textract", "none"]
 
 DEFAULT_EMBEDDING_MODELS: dict[str, str] = {
     "openai": "text-embedding-ada-002",
@@ -52,7 +52,8 @@ class Settings(BaseSettings):
     log_dir: Path = Path("data/logs")
 
     # OCR quality gate
-    ocr_engine: OCREngineName = "tesseract"
+    ocr_engine: OCREngineName = "auto"
+    max_upload_mb: int = Field(50, ge=1)
     ocr_min_page_conf: float = Field(0.70, ge=0, le=1)
     ocr_min_doc_conf: float = Field(0.80, ge=0, le=1)
     native_text_min_chars: int = 40

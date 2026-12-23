@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Protocol
 
 from mortgage_rag.config import Settings
@@ -72,14 +73,48 @@ class TextractOCR:
         return OCRResult(text, conf, self.name)
 
 
-def get_ocr_engine(settings: Settings) -> OCREngine:
-    try:
-        if settings.ocr_engine == "tesseract":
-            return TesseractOCR()
-        if settings.ocr_engine == "textract":
-            import os
+class RapidOCREngine:
+    """Local ONNX OCR (pip package, no system binary or cloud account): the bundled default."""
 
-            return TextractOCR(os.environ.get("AWS_REGION"))
-    except Exception:  # missing binary / package / credentials -> safe fallback (pages go to review)
-        return NoOCR()
+    name = "rapidocr"
+
+    def __init__(self) -> None:
+        from rapidocr_onnxruntime import RapidOCR  # optional dependency (extra "ocr")
+
+        self._engine = RapidOCR()
+
+    def ocr_png(self, png: bytes) -> OCRResult:
+        result, _ = self._engine(png)
+        if not result:
+            return OCRResult("", 0.0, self.name, "no text detected on page image")
+        # result rows: [box(4 points), text, confidence]; order top-to-bottom, then left-to-right
+        rows = sorted(result, key=lambda r: (round(r[0][0][1] / 12), r[0][0][0]))
+        text = "\n".join(str(r[1]) for r in rows)
+        conf = sum(float(r[2]) for r in rows) / len(rows)
+        return OCRResult(text, conf, self.name)
+
+
+_ENGINES = {"tesseract": TesseractOCR, "rapidocr": RapidOCREngine}
+
+
+@lru_cache(maxsize=4)
+def _build(name: str) -> OCREngine:
+    if name == "textract":
+        import os
+
+        return TextractOCR(os.environ.get("AWS_REGION"))
+    return _ENGINES[name]()
+
+
+def get_ocr_engine(settings: Settings) -> OCREngine:
+    """Configured engine; "auto" tries Tesseract, then the bundled RapidOCR. Missing ones fall back to
+    NoOCR, so image-only pages get confidence 0 and go to the review queue instead of being indexed blind."""
+    order = ["tesseract", "rapidocr"] if settings.ocr_engine == "auto" else [settings.ocr_engine]
+    for name in order:
+        if name == "none":
+            break
+        try:
+            return _build(name)
+        except Exception:  # missing binary / package / credentials
+            continue
     return NoOCR()

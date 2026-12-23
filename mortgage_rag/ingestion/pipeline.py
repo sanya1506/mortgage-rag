@@ -13,6 +13,7 @@ from langchain_core.embeddings import Embeddings
 from mortgage_rag.config import Settings, get_settings
 from mortgage_rag.embeddings import get_embeddings
 from mortgage_rag.ingestion.chunking import Chunk, SectionAwareChunker
+from mortgage_rag.ingestion.convert import SUPPORTED_EXT, to_pdf
 from mortgage_rag.ingestion.doctype import detect_document_type
 from mortgage_rag.ingestion.loader import PageText, load_pdf
 from mortgage_rag.ingestion.ocr import OCREngine, get_ocr_engine
@@ -75,7 +76,12 @@ class IngestionPipeline:
         self, path: Path, loan_file_id: str | None = None, force: bool = False
     ) -> list[IngestReport]:
         path = Path(path)
-        files = [path] if path.is_file() else sorted(path.rglob("*.pdf"))
+        if path.is_file():
+            files = [path]
+        else:
+            all_files = [f for f in path.rglob("*") if f.is_file() and f.suffix.lower() in SUPPORTED_EXT]
+            generated = {f.with_name(f.name + ".pdf") for f in all_files if f.suffix.lower() != ".pdf"}
+            files = sorted(f for f in all_files if f not in generated)  # skip our own converted copies
         return [self.ingest_file(f, loan_file_id or f.parent.name, force=force) for f in files]
 
     def ingest_file(
@@ -106,18 +112,28 @@ class IngestionPipeline:
         if existing:
             self._remove_index(document_id)
         try:
+            pdf_path = to_pdf(path)
+        except Exception as exc:  # unsupported type / unreadable Word, image or text file
+            return self._fail(document_id, path, loan_file_id, sha, f"could not read file: {exc}", t0)
+        try:
             pages = load_pdf(
-                path, self.ocr, self.s.native_text_min_chars, table_extractor=self.s.table_extractor
+                pdf_path, self.ocr, self.s.native_text_min_chars, table_extractor=self.s.table_extractor
             )
         except Exception as exc:  # corrupt / encrypted PDFs
             return self._fail(document_id, path, loan_file_id, sha, f"failed to parse PDF: {exc}", t0)
+        if not any(p.text.strip() for p in pages) and self.ocr.name == "none":
+            gate_note = "no text layer and no OCR engine available (install rapidocr-onnxruntime)"
+        else:
+            gate_note = None
         dtype = document_type or detect_document_type(path.name, pages[0].text if pages else "")
         gate = evaluate_quality(pages, self.s.ocr_min_page_conf, self.s.ocr_min_doc_conf)
+        if gate_note:
+            gate.reasons.insert(0, gate_note)
         rec = DocumentRecord(
             document_id,
             loan_file_id,
             path.name,
-            str(path.resolve()),
+            str(pdf_path.resolve()),
             dtype.value,
             sha,
             len(pages),

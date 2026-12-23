@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated 2026-12-14T14:44:03+00:00 - profile `offline` - LLM `extractive:extractive-v1` - embeddings `hash-384-v1` - reranker `lexical` - 34 golden questions.
+Generated 2026-12-23T19:08:26+00:00 - profile `offline` - LLM `extractive:extractive-v1` - embeddings `hash-384-v1` - reranker `lexical` - 34 golden questions.
 
 **Threshold gate: PASS**
 
@@ -17,7 +17,7 @@ Generated 2026-12-14T14:44:03+00:00 - profile `offline` - LLM `extractive:extrac
 |---|---|
 | faithfulness | 1.000 |
 | answer_relevancy | 0.756 |
-| context_precision | 0.933 |
+| context_precision | 0.934 |
 | context_recall | 1.000 |
 
 > `offline` mode re-implements the four RAGAS metrics with deterministic lexical judgements so CI can run without API keys. Run with `EVAL_RAGAS_MODE=ragas` and a real LLM for the library implementation.
@@ -46,8 +46,8 @@ Generated 2026-12-14T14:44:03+00:00 - profile `offline` - LLM `extractive:extrac
 
 | Configuration | hit@5 | hit@1 |
 |---|---|---|
-| dense_only | 1.000 | 1.000 |
-| sparse_only | 1.000 | 0.692 |
+| dense_only | 1.000 | 0.962 |
+| sparse_only | 1.000 | 1.000 |
 | hybrid_rrf | 1.000 | 1.000 |
 | hybrid_rrf_rerank | 1.000 | 1.000 |
 

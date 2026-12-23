@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -12,15 +13,112 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mortgage_rag.config import get_settings
+from mortgage_rag.ingestion.convert import SUPPORTED_EXT, UPLOAD_TYPES
 from mortgage_rag.ingestion.pipeline import IngestionPipeline
 from mortgage_rag.service import RAGService
 from mortgage_rag.store import Store
 
 
-@st.cache_resource(show_spinner="Loading RAG service...")
-def get_service() -> RAGService:
+@st.cache_resource(show_spinner="Loading the search index and models (first load can take ~30 s)...")
+def _load_service() -> RAGService:
     s = get_settings()
     return RAGService(s, store=Store(s.db_path))
+
+
+def get_service() -> RAGService:
+    """The cached service, or a clear on-page error (instead of a blank page) when it cannot load."""
+    try:
+        return _load_service()
+    except Exception as exc:  # missing provider package / API key / unreadable index
+        s = get_settings()
+        st.error(
+            f"The assistant could not start: {type(exc).__name__}: {exc}\n\n"
+            f"Configured providers: LLM `{s.llm_provider}`, embeddings `{s.embedding_provider}`, "
+            f"reranker `{s.reranker}`. The default providers (OpenAI + Cohere) need their packages "
+            "(`pip install -e .[openai,cohere]`) and API keys in the environment. To try the app without keys, "
+            "start it with `scripts\\run_app_offline.ps1`."
+        )
+        st.stop()
+        raise  # unreachable: st.stop() ends the script run
+
+
+def require_index(svc: RAGService) -> list[str]:
+    """Indexed loan files; when the index is empty, offer an upload box and stop."""
+    files = svc.store.list_loan_files()
+    if not files:
+        st.warning(
+            f"No indexed documents in `{svc.s.data_dir}` yet. I only answer from documents added to "
+            "this workspace, so add some below (or run `python -m mortgage_rag.cli ingest data/corpus` "
+            "for the sample loan files)."
+        )
+        upload_box(expanded=True)
+        st.stop()
+    return files
+
+
+def _safe_loan_id(raw: str) -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9_-]+", "-", raw.strip()).strip("-")
+    return cleaned[:64].upper()
+
+
+def ingest_uploads(uploads, loan_file_id: str) -> list:
+    """Save uploads under DATA_DIR/../uploads/<loan file>, ingest them, and show one status line each."""
+    svc, pipe = get_service(), get_pipeline()
+    lf = _safe_loan_id(loan_file_id) or "MY-DOCS"
+    target = svc.s.data_dir.parent / "uploads" / lf
+    target.mkdir(parents=True, exist_ok=True)
+    reports = []
+    for up in uploads:
+        name = Path(up.name).name
+        data = up.getvalue()
+        if len(data) > svc.s.max_upload_mb * 1024 * 1024:
+            st.error(f"{name}: larger than MAX_UPLOAD_MB={svc.s.max_upload_mb}; not added.")
+            continue
+        if Path(name).suffix.lower() not in SUPPORTED_EXT:
+            st.error(f"{name}: unsupported type. Supported: {', '.join(UPLOAD_TYPES)}.")
+            continue
+        path = target / name
+        path.write_bytes(data)
+        with st.spinner(f"Reading {name} (scanned pages are OCR'd, which takes a few seconds per page)..."):
+            rep = pipe.ingest_file(path, lf)
+        reports.append(rep)
+        where = f"loan file {rep.loan_file_id}"
+        if rep.skipped and rep.status == "indexed":
+            st.info(f"{name}: already added ({where}); nothing to do.")
+        elif rep.status == "indexed":
+            st.success(f"{name}: added to {where} - {rep.pages} page(s), {rep.chunks} passages. Ask away.")
+        elif rep.status == "needs_review":
+            st.warning(
+                f"{name}: saved but NOT searchable yet - the text could not be read reliably "
+                f"({'; '.join(rep.reasons)}). A reviewer can approve it on the Review Queue page, "
+                "or upload a clearer copy."
+            )
+        else:
+            st.error(f"{name}: could not be added ({rep.status}): {'; '.join(rep.reasons)}")
+    return reports
+
+
+def upload_box(expanded: bool = False) -> None:
+    """Upload-and-ingest widget, used on the Ask page and the Ingest page."""
+    with st.expander("Add your own documents", expanded=expanded):
+        with st.form("upload_form", clear_on_submit=True):
+            files = st.file_uploader(
+                f"PDF, Word, text or image files (max {get_settings().max_upload_mb} MB each)",
+                type=UPLOAD_TYPES,
+                accept_multiple_files=True,
+            )
+            lf = st.text_input(
+                "Loan file id (groups documents; used to scope questions)",
+                value="MY-DOCS",
+                help="Mention it in a question (e.g. 'for MY-DOCS') or pick it in the sidebar to search only it.",
+            )
+            go = st.form_submit_button("Add documents", type="primary")
+        if go:
+            if not files:
+                st.warning("Choose at least one file first.")
+            elif any(r.status == "indexed" for r in ingest_uploads(files, lf)):
+                st.session_state.pop("last", None)
+                st.button("Refresh to include them in the sidebar filters")
 
 
 @st.cache_resource(show_spinner="Loading ingestion pipeline...")

@@ -67,6 +67,7 @@ class AnswerResult(BaseModel):
     citations: list[VerifiedCitation] = Field(default_factory=list)
     no_answer: bool = False
     no_answer_reason: str | None = None
+    scope_note: str | None = None  # on refusals: which documents the assistant can search
     confidence: float = 0.0
     retrieved: list[RetrievedChunkInfo] = Field(default_factory=list)
     reranked: list[RetrievedChunkInfo] = Field(default_factory=list)

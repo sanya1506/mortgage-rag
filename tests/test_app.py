@@ -20,15 +20,68 @@ def app_env(indexed_dir, monkeypatch):
     reset_settings_cache()
 
 
-def test_home_ask_and_feedback(app_env):
+def _home():
+    import streamlit as st
+
+    st.cache_resource.clear()  # each test gets a service built from its own environment
     at = st_testing.AppTest.from_file(str(APP / "Home.py"), default_timeout=120)
     at.run()
+    assert not at.exception
+    return at
+
+
+def _ask_button(at):
+    return next(b for b in at.button if b.label == "Ask")
+
+
+def test_home_ask_and_feedback(app_env):
+    at = _home()
     at.text_input[0].input("What is the prepayment penalty clause in the loan agreement for LF-1002?")
-    at.button[0].click().run()
+    _ask_button(at).click().run()
     assert not at.exception
     assert any("prepayment penalty" in s.value for s in at.success)
     at.button(key=next(b.key for b in at.button if b.key and b.key.startswith("down-"))).click().run()
     assert not at.exception
+
+
+def test_home_empty_question_explains_instead_of_doing_nothing(app_env):
+    at = _home()
+    _ask_button(at).click().run()
+    assert not at.exception
+    assert any("Type a question first" in w.value for w in at.warning)
+    assert not at.success
+
+
+def test_home_example_button_answers(app_env):
+    at = _home()
+    at.button(key="example-1").click().run()
+    assert not at.exception
+    assert any("balloon payment" in s.value for s in at.success)
+    at.button(key="example-3").click().run()  # HOA fee is not in the documents -> refusal
+    assert any("couldn't find sufficient evidence" in w.value for w in at.warning)
+
+
+def test_home_empty_index_shows_instructions(app_env, tmp_path, monkeypatch):
+    from mortgage_rag.config import reset_settings_cache
+
+    monkeypatch.setenv("DATA_DIR", str(tmp_path / "empty"))
+    reset_settings_cache()
+    at = _home()
+    assert any("No indexed documents" in w.value for w in at.warning)
+
+
+def test_home_provider_failure_shows_error(app_env, monkeypatch):
+    from mortgage_rag.config import reset_settings_cache
+
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.setitem(__import__("sys").modules, "langchain_openai", None)  # simulate package not installed
+    reset_settings_cache()
+    import streamlit as st
+
+    st.cache_resource.clear()
+    at = st_testing.AppTest.from_file(str(APP / "Home.py"), default_timeout=120)
+    at.run()
+    assert any("could not start" in e.value for e in at.error)
 
 
 @pytest.mark.parametrize("page", ["1_Use_Cases.py", "2_Ingest.py", "3_Review_Queue.py", "4_Admin.py"])
