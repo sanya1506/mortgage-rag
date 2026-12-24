@@ -62,20 +62,24 @@ def _safe_loan_id(raw: str) -> str:
 
 
 def ingest_uploads(uploads, loan_file_id: str) -> list:
-    """Save uploads under DATA_DIR/../uploads/<loan file>, ingest them, and show one status line each."""
+    """Save uploads under DATA_DIR/../uploads/<loan file> and ingest them.
+
+    One status line per file is kept in ``st.session_state["upload_log"]`` so it survives reruns
+    (asking a question must not make the upload look lost)."""
     svc, pipe = get_service(), get_pipeline()
     lf = _safe_loan_id(loan_file_id) or "MY-DOCS"
     target = svc.s.data_dir.parent / "uploads" / lf
     target.mkdir(parents=True, exist_ok=True)
+    log = st.session_state.setdefault("upload_log", [])
     reports = []
     for up in uploads:
         name = Path(up.name).name
         data = up.getvalue()
         if len(data) > svc.s.max_upload_mb * 1024 * 1024:
-            st.error(f"{name}: larger than MAX_UPLOAD_MB={svc.s.max_upload_mb}; not added.")
+            log.append(("error", f"{name}: larger than MAX_UPLOAD_MB={svc.s.max_upload_mb}; not added."))
             continue
         if Path(name).suffix.lower() not in SUPPORTED_EXT:
-            st.error(f"{name}: unsupported type. Supported: {', '.join(UPLOAD_TYPES)}.")
+            log.append(("error", f"{name}: unsupported type. Supported: {', '.join(UPLOAD_TYPES)}."))
             continue
         path = target / name
         path.write_bytes(data)
@@ -84,22 +88,33 @@ def ingest_uploads(uploads, loan_file_id: str) -> list:
         reports.append(rep)
         where = f"loan file {rep.loan_file_id}"
         if rep.skipped and rep.status == "indexed":
-            st.info(f"{name}: already added ({where}); nothing to do.")
+            log.append(("info", f"{name}: already added ({where}) - no need to upload it again."))
         elif rep.status == "indexed":
-            st.success(f"{name}: added to {where} - {rep.pages} page(s), {rep.chunks} passages. Ask away.")
+            log.append(("success", f"{name}: added to {where} - {rep.pages} page(s), {rep.chunks} passages."))
         elif rep.status == "needs_review":
-            st.warning(
-                f"{name}: saved but NOT searchable yet - the text could not be read reliably "
-                f"({'; '.join(rep.reasons)}). A reviewer can approve it on the Review Queue page, "
-                "or upload a clearer copy."
+            log.append(
+                (
+                    "warning",
+                    f"{name}: saved but NOT searchable yet - the text could not be read reliably "
+                    f"({'; '.join(rep.reasons)}). A reviewer can approve it on the Review Queue page, "
+                    "or upload a clearer copy.",
+                )
             )
         else:
-            st.error(f"{name}: could not be added ({rep.status}): {'; '.join(rep.reasons)}")
+            log.append(("error", f"{name}: could not be added ({rep.status}): {'; '.join(rep.reasons)}"))
     return reports
 
 
+def show_upload_log() -> None:
+    for level, msg in st.session_state.get("upload_log", [])[-8:]:
+        getattr(st, level)(msg)
+
+
 def upload_box(expanded: bool = False) -> None:
-    """Upload-and-ingest widget, used on the Ask page and the Ingest page."""
+    """Upload-and-ingest widget, used on the Ask page and the Ingest page.
+
+    After a successful upload the Ask page is scoped to that loan file (``pending_scope``) until the user
+    changes it, so follow-up questions go to the document just added."""
     with st.expander("Add your own documents", expanded=expanded):
         with st.form("upload_form", clear_on_submit=True):
             files = st.file_uploader(
@@ -110,15 +125,19 @@ def upload_box(expanded: bool = False) -> None:
             lf = st.text_input(
                 "Loan file id (groups documents; used to scope questions)",
                 value="MY-DOCS",
-                help="Mention it in a question (e.g. 'for MY-DOCS') or pick it in the sidebar to search only it.",
+                help="Questions are limited to this loan file after the upload; switch in the sidebar.",
             )
             go = st.form_submit_button("Add documents", type="primary")
         if go:
             if not files:
                 st.warning("Choose at least one file first.")
-            elif any(r.status == "indexed" for r in ingest_uploads(files, lf)):
-                st.session_state.pop("last", None)
-                st.button("Refresh to include them in the sidebar filters")
+            else:
+                reports = ingest_uploads(files, lf)
+                ok = sorted({r.loan_file_id for r in reports if r.status == "indexed"})
+                if ok:
+                    st.session_state["pending_scope"] = ok
+                    st.rerun()
+        show_upload_log()
 
 
 @st.cache_resource(show_spinner="Loading ingestion pipeline...")

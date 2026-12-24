@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated 2026-12-23T19:08:26+00:00 - profile `offline` - LLM `extractive:extractive-v1` - embeddings `hash-384-v1` - reranker `lexical` - 34 golden questions.
+Generated 2026-12-24T06:54:15+00:00 - profile `offline` - LLM `extractive:extractive-v1` - embeddings `hash-384-v1` - reranker `lexical` - 34 golden questions.
 
 **Threshold gate: PASS**
 
@@ -17,7 +17,7 @@ Generated 2026-12-23T19:08:26+00:00 - profile `offline` - LLM `extractive:extrac
 |---|---|
 | faithfulness | 1.000 |
 | answer_relevancy | 0.756 |
-| context_precision | 0.934 |
+| context_precision | 0.942 |
 | context_recall | 1.000 |
 
 > `offline` mode re-implements the four RAGAS metrics with deterministic lexical judgements so CI can run without API keys. Run with `EVAL_RAGAS_MODE=ragas` and a real LLM for the library implementation.
@@ -85,8 +85,8 @@ Generated 2026-12-23T19:08:26+00:00 - profile `offline` - LLM `extractive:extrac
 | g020 | answerable | False | 1.000 | LF-1012_loan_agreement.pdf p.1 | LF-1012_loan_agreement.pdf p.1 |
 | g021 | multi_doc | False | 0.000 | LF-1001_loan_agreement.pdf p.2 | LF-1001_appraisal_report.pdf p.1; LF-1001_loan_agreement.pdf p.2 |
 | g022 | multi_doc | False | 0.000 | LF-1010_loan_agreement.pdf p.2 | LF-1010_appraisal_report.pdf p.1; LF-1010_loan_agreement.pdf p.2 |
-| g023 | multi_doc | False | 1.000 | LF-1003_respa_disclosures.pdf p.1; LF-1003_loan_agreement.pdf p.2 | LF-1003_respa_disclosures.pdf p.1; LF-1003_loan_agreement.pdf p.2 |
-| g024 | multi_doc | False | 1.000 | LF-1011_respa_disclosures.pdf p.1; LF-1011_loan_agreement.pdf p.2 | LF-1011_respa_disclosures.pdf p.1; LF-1011_loan_agreement.pdf p.2 |
+| g023 | multi_doc | False | 1.000 | LF-1003_loan_agreement.pdf p.2; LF-1003_respa_disclosures.pdf p.1 | LF-1003_respa_disclosures.pdf p.1; LF-1003_loan_agreement.pdf p.2 |
+| g024 | multi_doc | False | 1.000 | LF-1011_loan_agreement.pdf p.2; LF-1011_respa_disclosures.pdf p.1 | LF-1011_respa_disclosures.pdf p.1; LF-1011_loan_agreement.pdf p.2 |
 | g025 | multi_doc | False | 1.000 | LF-1005_title_commitment.pdf p.1; LF-1005_loan_agreement.pdf p.1 | LF-1005_loan_agreement.pdf p.1; LF-1005_title_commitment.pdf p.1 |
 | g026 | multi_doc | False | 1.000 | LF-1009_title_commitment.pdf p.1; LF-1009_loan_agreement.pdf p.1 | LF-1009_loan_agreement.pdf p.1; LF-1009_title_commitment.pdf p.1 |
 | g027 | unanswerable | True | n/a | - | - |

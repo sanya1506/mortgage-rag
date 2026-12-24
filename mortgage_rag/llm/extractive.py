@@ -7,8 +7,10 @@ for the pipeline, not a substitute for GPT-4 / LLaMA 3 / Gemini answer quality.
 
 from __future__ import annotations
 
+import itertools
 import json
 import re
+from collections.abc import Callable
 from typing import Any
 
 from langchain_core.callbacks import CallbackManagerForLLMRun
@@ -16,7 +18,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
-from mortgage_rag.retrieval.text import query_terms, split_sentences, terms
+from mortgage_rag.retrieval.text import has_term, query_terms, split_sentences, terms
 from mortgage_rag.schemas.answers import NO_ANSWER_TEXT
 
 BLOCK_RE = re.compile(
@@ -26,11 +28,25 @@ BLOCK_RE = re.compile(
 )
 
 
-def _coverage(q: list[str], text: str) -> float:
+def _coverage(q: list[str], text: str, weight: Callable[[str], float] | None = None) -> float:
+    """Share of question terms (or their domain synonyms) present in text, optionally IDF-weighted."""
     if not q:
         return 0.0
     t = set(terms(text))
-    return sum(1 for x in q if x in t) / len(q)
+    w = weight or (lambda _: 1.0)
+    return sum(w(x) for x in q if has_term(x, t)) / sum(w(x) for x in q)
+
+
+def _is_fragment(sent: str, si: int, n: int) -> bool:
+    """A sentence cut by a chunk boundary: starts lowercase (first) or lacks an ending (last)."""
+    if si == 0 and sent[:1].islower():
+        return True
+    return si == n - 1 and not re.search(r"[.!?:;)\]\"|]$", sent) and len(sent.split()) > 3
+
+
+# Questions asking for a value, and sentences that state one (amount, percentage, date, count).
+VALUE_Q_RE = re.compile(r"^\s*(what|how much|how many|how long|when|which|who)\b", re.I)
+VALUE_RE = re.compile(r"\d|\$|USD|percent", re.I)
 
 
 def _field(text: str, name: str) -> str:
@@ -41,6 +57,8 @@ def _field(text: str, name: str) -> str:
 class ExtractiveChatModel(BaseChatModel):
     min_coverage: float = 0.7
     max_quote: int = 300
+    # Optional corpus IDF (set by the service): rare question words count more than common ones.
+    idf: Callable[[str], float] | None = None
 
     @property
     def _llm_type(self) -> str:
@@ -80,19 +98,32 @@ class ExtractiveChatModel(BaseChatModel):
         sentence) with a small bonus for terms covered by the sentence itself.
         """
         out = []
+        w = self._weight
+        qpairs = set(itertools.pairwise(q))
+        wants_value = self._wants_value
         for bi, b in enumerate(blocks):
             sec, ctx = b["sec"], f"{b['file'].replace('_', ' ')} {b['sec']}"
-            for si, sent in enumerate(split_sentences(b["text"])):
-                if (sec and sent in sec) or len(terms(sent)) < 3:
+            sents = split_sentences(b["text"])
+            for si, sent in enumerate(sents):
+                if (sec and sent in sec) or len(terms(sent)) < 3 or _is_fragment(sent, si, len(sents)):
                     continue
-                own = _coverage(q, sent)
+                own = _coverage(q, sent, w)
                 full = _coverage(q, f"{ctx} {sent}")
                 if own == 0:  # sentence relevant only through its section/file context: first one only
                     if si > 1:
                         continue
                     full *= 0.9
-                out.append((round(full + 0.1 * own - 0.002 * bi, 6), bi, si, sent, full))
+                phrase = len(qpairs & set(itertools.pairwise(terms(sent)))) / len(qpairs) if qpairs else 0.0
+                value = 0.15 if wants_value and VALUE_RE.search(sent) else 0.0
+                brevity = -0.002 * max(0, len(sent.split()) - 25)
+                score = full + 0.25 * own + 0.1 * phrase + value + brevity - 0.002 * bi
+                out.append((round(score, 6), bi, si, sent, full))
         return sorted(out, key=lambda x: (-x[0], x[1], x[2]))
+
+    _wants_value: bool = False
+
+    def _weight(self, term: str) -> float:
+        return max(self.idf(term), 0.1) if self.idf is not None else 1.0
 
     @staticmethod
     def _cite(b: re.Match[str], quote: str) -> dict[str, Any]:
@@ -110,14 +141,16 @@ class ExtractiveChatModel(BaseChatModel):
         question = _field(human, "QUESTION")
         blocks = list(BLOCK_RE.finditer(human))
         q = query_terms(question)
+        self._wants_value = bool(VALUE_Q_RE.search(question))
         ranked = self._ranked_sentences(q, blocks)
+        self._wants_value = False
         if not ranked or not q:
             return {"answer": NO_ANSWER_TEXT, "insufficient_evidence": True, "citations": []}
 
         def covered(bi: int, sent: str) -> set[str]:
             b = blocks[bi]
             t = set(terms(f"{b['file'].replace('_', ' ')} {b['sec']} {sent}"))
-            return {x for x in q if x in t}
+            return {x for x in q if has_term(x, t)}
 
         chosen: list[tuple[int, int, str]] = []
         union: set[str] = set()

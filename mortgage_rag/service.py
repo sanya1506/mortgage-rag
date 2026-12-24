@@ -92,6 +92,8 @@ class RAGService:
         )
         self.reranker = reranker or get_reranker(self.s, self.bm25.idf, self.bm25.known)
         self.llm = llm or get_chat_model(self.s)
+        if getattr(self.llm, "_llm_type", "") == "extractive" and getattr(self.llm, "idf", 0) is None:
+            self.llm.idf = self.bm25.idf  # offline model: weight question words by corpus rarity
         self.verifier = CitationVerifier(
             self.s.citation_min_quote_score, entailment or self._default_entailment()
         )

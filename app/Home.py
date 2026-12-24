@@ -23,9 +23,15 @@ st.caption(
 
 svc = get_service()
 available = require_index(svc)
+if "pending_scope" in st.session_state:  # set by a successful upload: focus questions on that loan file
+    st.session_state["scope_files"] = [lf for lf in st.session_state.pop("pending_scope") if lf in available]
+st.session_state["scope_files"] = [lf for lf in st.session_state.get("scope_files", []) if lf in available]
+
 with st.sidebar:
     st.subheader("Scope")
-    loan_files = st.multiselect("Loan files", available)
+    loan_files = st.multiselect(
+        "Loan files", available, key="scope_files", help="Empty = search every indexed document."
+    )
     doc_types = st.multiselect(
         "Document types", ["loan_agreement", "respa", "appraisal", "title_insurance", "other"]
     )
@@ -38,7 +44,20 @@ with st.sidebar:
         f"Model: {svc.model_name} | reranker: {svc.reranker.name} | min score {svc.s.resolved_min_score:.2f}"
     )
 
-with st.form("ask_form", clear_on_submit=False):
+if loan_files:
+    docs = [
+        d.filename for lf in loan_files for d in svc.store.list_documents(status="indexed", loan_file_id=lf)
+    ]
+    shown = ", ".join(docs[:4]) + (f" and {len(docs) - 4} more" if len(docs) > 4 else "")
+    left, right = st.columns([5, 1])
+    left.info(f"Asking about **{', '.join(loan_files)}**: {shown}. Every question searches only these.")
+    right.button(
+        "Search all documents",
+        use_container_width=True,
+        on_click=lambda: st.session_state.update(scope_files=[]),  # runs before widgets are drawn
+    )
+
+with st.form("ask_form", clear_on_submit=True):
     question = st.text_input("Question", placeholder="Type a question about the loan files, then press Enter")
     submitted = st.form_submit_button("Ask", type="primary")
 
@@ -56,9 +75,9 @@ if submitted and not question.strip() and not picked:
 if to_ask:
     flt = SearchFilter(loan_file_ids=tuple(loan_files), document_types=tuple(doc_types))
     with st.spinner("Retrieving, reranking and verifying citations..."):
-        st.session_state["last"] = svc.ask(
-            to_ask, flt=None if flt.is_empty() else flt, session_id=session_id()
-        )
+        answer = svc.ask(to_ask, flt=None if flt.is_empty() else flt, session_id=session_id())
+    st.session_state["last"] = answer
+    st.session_state.setdefault("history", []).append(answer)
 
 r = st.session_state.get("last")
 if r is not None:
@@ -88,3 +107,12 @@ if r is not None:
         svc.feedback(r.query_id, -1, comment or None)
         st.toast("Feedback recorded for review")
     st.caption(f"query_id: {r.query_id}")
+
+earlier = [h for h in st.session_state.get("history", []) if r is None or h.query_id != r.query_id]
+if earlier:
+    st.subheader("Earlier questions")
+    for h in reversed(earlier[-20:]):
+        with st.expander(("✗ " if h.no_answer else "✓ ") + h.question):
+            (st.warning if h.no_answer else st.success)(h.answer)
+            for i, c in enumerate(h.citations, start=1):
+                st.caption(f"[{i}] {c.filename} - p. {c.page_number}: {c.supporting_quote[:200]}")

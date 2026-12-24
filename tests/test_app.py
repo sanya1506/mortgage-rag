@@ -89,3 +89,21 @@ def test_pages_render(app_env, page):
     at = st_testing.AppTest.from_file(str(APP / "pages" / page), default_timeout=120)
     at.run()
     assert not at.exception
+
+
+def test_home_upload_scope_sticks_across_questions(app_env):
+    at = _home()
+    at.session_state["pending_scope"] = ["LF-1006"]  # what a successful upload sets
+    at.run()
+    assert any("Asking about **LF-1006**" in i.value for i in at.info)
+    for q in ("Is there a balloon payment?", "What is the interest rate?"):
+        at.text_input[0].input(q)
+        _ask_button(at).click().run()
+        assert not at.exception
+        assert at.session_state["scope_files"] == ["LF-1006"]  # still scoped after each question
+    assert all(c.filename.startswith("LF-1006") for h in at.session_state["history"] for c in h.citations)
+    assert len(at.session_state["history"]) == 2 and any(s.value == "Earlier questions" for s in at.subheader)
+    next(b for b in at.button if b.label == "Search all documents").click().run()
+    assert not at.exception
+    assert at.session_state["scope_files"] == []
+    assert not any("Asking about" in i.value for i in at.info)

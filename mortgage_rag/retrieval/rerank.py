@@ -9,7 +9,7 @@ from collections.abc import Callable
 from typing import Protocol
 
 from mortgage_rag.config import Settings
-from mortgage_rag.retrieval.text import query_terms, terms
+from mortgage_rag.retrieval.text import expand, has_term, query_terms, terms
 
 
 class Reranker(Protocol):
@@ -71,6 +71,8 @@ class LexicalReranker:
         self.known = known or (lambda t: True)
 
     def weight(self, term: str) -> float:
+        if not self.known(term) and any(self.known(x) for x in expand(term) - {term}):
+            term = next(x for x in expand(term) if self.known(x))  # unseen word with a known synonym
         # Terms absent from the whole corpus are strong evidence the question is out of scope.
         w = max(self.idf(term), 0.05)
         return w if self.known(term) else 2.0 * w
@@ -85,7 +87,9 @@ class LexicalReranker:
         q = list(weights)
         toks = terms(text)
         tset = set(toks)
-        coverage = sum(w for t, w in weights.items() if t in tset) / sum(weights.values())
+        coverage = sum(w if t in tset else 0.8 * w for t, w in weights.items() if has_term(t, tset)) / sum(
+            weights.values()
+        )
         qb = set(itertools.pairwise(q))
         bigram = len(qb & set(itertools.pairwise(toks))) / len(qb) if qb else coverage
         return round(min(1.0, 0.85 * coverage + 0.15 * bigram), 4)

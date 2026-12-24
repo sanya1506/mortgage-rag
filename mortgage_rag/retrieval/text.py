@@ -131,6 +131,8 @@ STOPWORDS = frozenset(
         "shall",
         "may",
         "must",
+        "much",
+        "many",
     ]
 )
 # Words that describe the *question* rather than the content being sought.
@@ -196,6 +198,43 @@ def stem(tok: str) -> str:
     return tok
 
 
+# Mortgage-domain equivalents: a question word counts as found when any word of its group is present.
+SYNONYM_GROUPS = [
+    {"penalty", "premium", "charge", "fee"},
+    {"fee", "charge", "cost", "costs"},
+    {"minimum", "least"},
+    {"maximum", "most", "cap", "ceiling"},
+    {"payment", "instalment", "installment"},
+    {"monthly", "month"},
+    {"address", "located", "known"},
+    {"value", "valuation", "appraised", "appraisal"},
+    {"price", "consideration", "purchase"},
+    {"expire", "expires", "expiry", "expiration"},
+    {"rate", "apr"},
+    {"lender", "creditor"},
+    {"borrower", "debtor"},
+    {"exception", "exceptions", "encumbrance", "encumbrances", "easement", "easements"},
+    {"amortize", "amortise", "amortization", "amortisation"},
+    {"insurance", "insurer", "coverage"},
+    {"cancel", "terminate", "termination"},
+    {"default", "breach"},
+]
+_SYN: dict[str, frozenset[str]] = {}
+for _group in SYNONYM_GROUPS:
+    _stems = frozenset(stem(w) for w in _group)
+    for _st in _stems:
+        _SYN[_st] = _SYN.get(_st, frozenset()) | _stems
+
+
+def expand(term: str) -> frozenset[str]:
+    """The term and its domain equivalents (stemmed)."""
+    return _SYN.get(term, frozenset()) | {term}
+
+
+def has_term(term: str, tokens: set[str]) -> bool:
+    return any(t in tokens for t in expand(term))
+
+
 def terms(text: str) -> list[str]:
     """Lowercased, stop-word-free, lightly stemmed tokens."""
     return [stem(t) for t in _TOKEN.findall(text.lower()) if t not in STOPWORDS]
@@ -221,7 +260,7 @@ def split_sentences(text: str) -> list[str]:
         if not para:
             continue
         pending = ""
-        for sent in re.split(r"(?<=[a-z0-9)%\"][.!?])\s+(?=[A-Z\"(])", para):
+        for sent in re.split(r"(?<=[a-z0-9)%\"][.!?])\s+(?=[A-Z\"(]|\d+\.\d+(?:\.\d+)*\s+[A-Z])", para):
             sent = sent.strip()
             if re.fullmatch(r"\d+(?:\.\d+)*\.", sent):  # "11." is a heading number, not a sentence
                 pending = f"{pending}{sent} "

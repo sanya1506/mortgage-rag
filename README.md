@@ -190,6 +190,10 @@ eval/             golden set, thresholds, reports
   scans (the sample poor scan still goes to review, by design). Without any OCR engine, image-only pages get
   confidence 0 and go to the review queue (a safe failure). An approved low-confidence document is indexed
   with its OCR confidence in metadata, but answers are not further down-weighted.
+- **Offline answer engine.** Without an API key the app answers with `LLM_PROVIDER=extractive`: it quotes the
+  best-matching sentences (IDF-weighted, mortgage synonyms, prefers sentences stating a value). It cannot
+  compute or compare ("difference between X and Y" returns the facts, or a refusal) and is weaker on
+  open-ended questions; set `LLM_PROVIDER=openai|gemini|ollama` for generated answers.
 - **Formats.** PDF, Word (.docx), text/Markdown and images (PNG/JPG/TIFF/BMP) are accepted; non-PDF files
   are converted to a PDF so they get page numbers, previews and the same pipeline. Legacy .doc, Excel and
   e-mail files are rejected with a clear message. Word page numbers are those of the generated PDF, not of

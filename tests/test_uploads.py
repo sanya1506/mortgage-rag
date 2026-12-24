@@ -136,3 +136,45 @@ def test_rapidocr_reads_rendered_page(tmp_path):
     page.insert_text((40, 80), "LATE CHARGE OF 5 PERCENT", fontsize=22)
     res = RapidOCREngine().ocr_png(page.get_pixmap(dpi=150).tobytes("png"))
     assert "LATE" in res.text.upper() and res.confidence > 0.7
+
+
+def test_offline_matcher_synonyms_values_and_fragments():
+    from mortgage_rag.llm.extractive import _is_fragment
+    from mortgage_rag.retrieval.rerank import LexicalReranker
+    from mortgage_rag.retrieval.text import expand, split_sentences, stem
+
+    assert stem("premium") in expand(stem("penalty"))
+    r = LexicalReranker()
+    assert r.score("prepayment penalty", "repay early without a prepayment premium") > 0.6
+    assert (
+        split_sentences("The charge is not compounded. 2.7 Prepayment. You may prepay.")[1]
+        == "2.7 Prepayment."
+    )
+    assert _is_fragment("component is estimated at", 3, 4) and _is_fragment("and the rest.", 0, 2)
+    assert not _is_fragment("The rate is 6.25%.", 3, 4)
+
+
+def test_several_questions_about_one_uploaded_document(workspace):
+    svc, pipe, tmp = workspace
+    doc = tmp / "agreement.txt"
+    doc.write_text(
+        "CREDIT FACILITY AGREEMENT\n\n"
+        "2.1 Interest basis. The security interest is perfected by the mortgage. Interest accrues on the "
+        "outstanding principal at a fixed nominal annual rate of 6.25%.\n\n"
+        "2.7 Prepayment. The Borrower may prepay in full without a prepayment premium.\n\n"
+        "3.1 Escrow. The initial monthly escrow component is estimated at USD 450.00.\n",
+        encoding="utf-8",
+    )
+    assert pipe.ingest_file(doc, "MY-DOCS").status == "indexed"
+    from mortgage_rag.vectorstore.base import SearchFilter
+
+    flt = SearchFilter(loan_file_ids=("MY-DOCS",))
+    expect = {
+        "What is the interest rate?": "6.25%",
+        "Is there a prepayment penalty?": "without a prepayment premium",
+        "What is the initial monthly escrow amount?": "USD 450.00",
+    }
+    for q, needle in expect.items():
+        a = svc.ask(q, flt=flt, log=False)
+        assert not a.no_answer and needle in a.answer, (q, a.answer)
+        assert a.citations[0].filename == "agreement.txt"
