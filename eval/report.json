@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T06:54:15+00:00",
+    "generated_at": "2026-12-24T08:34:34+00:00",
     "profile": "offline",
     "llm": "extractive:extractive-v1",
     "embeddings": "hash-384-v1",
@@ -18,11 +18,11 @@
     ],
     "pages": 121,
     "chunks": 533,
-    "seconds": 27.43,
-    "pages_per_min": 264.7
+    "seconds": 26.83,
+    "pages_per_min": 270.6
   },
   "index": {
-    "ChromaDB (vectors)": 3473572,
+    "ChromaDB (vectors)": 3453092,
     "SQLite (chunks, docs, logs)": 905216
   },
   "summary": {
@@ -31,15 +31,15 @@
     "ragas_mode": "offline",
     "ragas": {
       "faithfulness": 1.0,
-      "answer_relevancy": 0.7561,
+      "answer_relevancy": 0.7475,
       "context_precision": 0.9423,
       "context_recall": 1.0
     },
     "citation": {
       "citation_precision": 1.0,
-      "citation_recall": 0.9615,
+      "citation_recall": 0.9231,
       "page_accuracy": 1.0,
-      "citations_returned": 30
+      "citations_returned": 28
     },
     "no_answer": {
       "precision": 1.0,
@@ -68,9 +68,9 @@
       }
     },
     "latency_ms": {
-      "p50": 22.05,
-      "p95": 27.38,
-      "mean": 23.4756
+      "p50": 21.58,
+      "p95": 27.55,
+      "mean": 22.3521
     },
     "by_type": {
       "answerable": {
@@ -95,7 +95,7 @@
       "no_answer": false,
       "answer": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
       "confidence": 0.95,
-      "latency_ms": 85.94,
+      "latency_ms": 59.85,
       "citations": [
         "LF-1002_loan_agreement.pdf p.2"
       ],
@@ -118,7 +118,7 @@
       "no_answer": false,
       "answer": "If Borrower makes a full or partial prepayment of principal within the first thirty-six (36) months after the Note Date, Borrower shall pay a prepayment penalty equal to three percent (3%) of the amount prepaid during the first year, two percent (2%) during the second year, and one percent (1%) during the third year. No prepayment penalty applies after the third anniversary.",
       "confidence": 0.95,
-      "latency_ms": 23.74,
+      "latency_ms": 22.01,
       "citations": [
         "LF-1005_loan_agreement.pdf p.2"
       ],
@@ -141,7 +141,7 @@
       "no_answer": false,
       "answer": "Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
       "confidence": 0.95,
-      "latency_ms": 28.27,
+      "latency_ms": 23.29,
       "citations": [
         "LF-1001_loan_agreement.pdf p.2"
       ],
@@ -164,7 +164,7 @@
       "no_answer": false,
       "answer": "Borrower may make a full prepayment or partial prepayments without paying any prepayment charge.",
       "confidence": 0.95,
-      "latency_ms": 25.89,
+      "latency_ms": 19.84,
       "citations": [
         "LF-1003_loan_agreement.pdf p.2"
       ],
@@ -187,7 +187,7 @@
       "no_answer": false,
       "answer": "Because the monthly payments are calculated on a thirty-year amortization schedule, Borrower will owe a balloon payment of approximately $518,674.00 on 2031-06-01. Lender is under no obligation to refinance the loan at that time.",
       "confidence": 0.76,
-      "latency_ms": 24.32,
+      "latency_ms": 25.6,
       "citations": [
         "LF-1006_loan_agreement.pdf p.2"
       ],
@@ -210,7 +210,7 @@
       "no_answer": false,
       "answer": "Because the monthly payments are calculated on a thirty-year amortization schedule, Borrower will owe a balloon payment of approximately $374,192.00 on 2031-03-01. Lender is under no obligation to refinance the loan at that time.",
       "confidence": 0.76,
-      "latency_ms": 24.06,
+      "latency_ms": 22.29,
       "citations": [
         "LF-1012_loan_agreement.pdf p.2"
       ],
@@ -233,7 +233,7 @@
       "no_answer": false,
       "answer": "The monthly payments described in Section 5 fully amortize the Principal over the term of the loan, and no lump-sum final installment is required.",
       "confidence": 0.925,
-      "latency_ms": 26.15,
+      "latency_ms": 20.41,
       "citations": [
         "LF-1004_loan_agreement.pdf p.2"
       ],
@@ -256,7 +256,7 @@
       "no_answer": false,
       "answer": "The monthly payments described in Section 5 fully amortize the Principal over the term of the loan, and no lump-sum final installment is required.",
       "confidence": 0.925,
-      "latency_ms": 22.23,
+      "latency_ms": 23.28,
       "citations": [
         "LF-1008_loan_agreement.pdf p.2"
       ],
@@ -277,9 +277,9 @@
       "type": "answerable",
       "question": "What is the appraised value of the subject property for LF-1004?",
       "no_answer": false,
-      "answer": "APPRAISED VALUE OF SUBJECT PROPERTY: $788,000.00.",
+      "answer": "Based on the scope of work, assumptions, limiting conditions and appraiser's certification, my opinion of the market value of the subject property is $788,000.00 as of 2022-04-15. APPRAISED VALUE OF SUBJECT",
       "confidence": 1.0,
-      "latency_ms": 22.03,
+      "latency_ms": 22.32,
       "citations": [
         "LF-1004_appraisal_report.pdf p.1"
       ],
@@ -300,9 +300,9 @@
       "type": "answerable",
       "question": "What is the appraised value of the subject property for LF-1009?",
       "no_answer": false,
-      "answer": "APPRAISED VALUE OF SUBJECT PROPERTY: $709,000.00.",
+      "answer": "Based on the scope of work, assumptions, limiting conditions and appraiser's certification, my opinion of the market value of the subject property is $709,000.00 as of 2021-09-15. APPRAISED VALUE OF SUBJECT",
       "confidence": 1.0,
-      "latency_ms": 21.09,
+      "latency_ms": 19.49,
       "citations": [
         "LF-1009_appraisal_report.pdf p.1"
       ],
@@ -325,7 +325,7 @@
       "no_answer": false,
       "answer": "Borrower will pay interest at a fixed yearly rate of 6.693%.",
       "confidence": 0.85,
-      "latency_ms": 17.6,
+      "latency_ms": 19.85,
       "citations": [
         "LF-1003_loan_agreement.pdf p.1"
       ],
@@ -348,7 +348,7 @@
       "no_answer": false,
       "answer": "Borrower will pay interest at a fixed yearly rate of 7.096%.",
       "confidence": 0.85,
-      "latency_ms": 21.26,
+      "latency_ms": 27.46,
       "citations": [
         "LF-1011_loan_agreement.pdf p.1"
       ],
@@ -371,7 +371,7 @@
       "no_answer": false,
       "answer": "Account status as of 2026-10-01: Delinquent - 60 days past due.",
       "confidence": 0.95,
-      "latency_ms": 20.85,
+      "latency_ms": 19.79,
       "citations": [
         "LF-1004_respa_disclosures.pdf p.1"
       ],
@@ -394,7 +394,7 @@
       "no_answer": false,
       "answer": "Account status as of 2026-10-01: Paid in Full - loan satisfied and lien release recorded.",
       "confidence": 0.95,
-      "latency_ms": 22.07,
+      "latency_ms": 25.81,
       "citations": [
         "LF-1005_respa_disclosures.pdf p.1"
       ],
@@ -417,7 +417,7 @@
       "no_answer": false,
       "answer": "Proposed Policy Amount: $458,200.00. 3. Title to the fee simple estate is at the Effective Date vested in: Taylor Castellanos.",
       "confidence": 0.925,
-      "latency_ms": 20.14,
+      "latency_ms": 21.32,
       "citations": [
         "LF-1007_title_commitment.pdf p.1"
       ],
@@ -440,7 +440,7 @@
       "no_answer": false,
       "answer": "Proposed Policy Amount: $957,000.00. 3. Title to the fee simple estate is at the Effective Date vested in: Harper Abernathy.",
       "confidence": 0.925,
-      "latency_ms": 21.81,
+      "latency_ms": 21.76,
       "citations": [
         "LF-1010_title_commitment.pdf p.1"
       ],
@@ -462,8 +462,8 @@
       "question": "Which company will service the loan for LF-1002 after the servicing transfer?",
       "no_answer": false,
       "answer": "Bluestone Mortgage Company presently intends to transfer servicing of your mortgage loan to Meridian Servicing Corp.. You will be notified in writing at least 15 days before the effective date of any transfer.",
-      "confidence": 0.9,
-      "latency_ms": 23.75,
+      "confidence": 0.925,
+      "latency_ms": 20.4,
       "citations": [
         "LF-1002_respa_disclosures.pdf p.1"
       ],
@@ -485,8 +485,8 @@
       "question": "Which company will service the loan for LF-1008 after the servicing transfer?",
       "no_answer": false,
       "answer": "Bluestone Mortgage Company presently intends to transfer servicing of your mortgage loan to Meridian Servicing Corp.. You will be notified in writing at least 15 days before the effective date of any transfer.",
-      "confidence": 0.9,
-      "latency_ms": 22.58,
+      "confidence": 0.925,
+      "latency_ms": 21.39,
       "citations": [
         "LF-1008_respa_disclosures.pdf p.1"
       ],
@@ -509,7 +509,7 @@
       "no_answer": false,
       "answer": "If Lender has not received the full amount of any monthly payment by the end of fifteen (15) calendar days after the date it is due, Borrower will pay a late charge of 5.000% of the overdue payment of principal and interest.",
       "confidence": 1.0,
-      "latency_ms": 20.17,
+      "latency_ms": 18.2,
       "citations": [
         "LF-1006_loan_agreement.pdf p.1"
       ],
@@ -532,7 +532,7 @@
       "no_answer": false,
       "answer": "If Lender has not received the full amount of any monthly payment by the end of fifteen (15) calendar days after the date it is due, Borrower will pay a late charge of 5.000% of the overdue payment of principal and interest.",
       "confidence": 1.0,
-      "latency_ms": 20.08,
+      "latency_ms": 19.16,
       "citations": [
         "LF-1012_loan_agreement.pdf p.1"
       ],
@@ -555,7 +555,7 @@
       "no_answer": false,
       "answer": "Purchase price per sales contract: $591,000.00.",
       "confidence": 0.833,
-      "latency_ms": 21.89,
+      "latency_ms": 22.49,
       "citations": [
         "LF-1001_loan_agreement.pdf p.2"
       ],
@@ -579,7 +579,7 @@
       "no_answer": false,
       "answer": "Purchase price per sales contract: $957,000.00.",
       "confidence": 0.833,
-      "latency_ms": 25.96,
+      "latency_ms": 23.67,
       "citations": [
         "LF-1010_loan_agreement.pdf p.2"
       ],
@@ -601,11 +601,10 @@
       "type": "multi_doc",
       "question": "What monthly escrow payment is stated in the RESPA escrow account disclosure and in the loan agreement escrow items section for LF-1003?",
       "no_answer": false,
-      "answer": "Borrower shall pay to Lender on the day monthly payments are due a sum for Escrow Items, initially $556.63 per month, covering property taxes and hazard insurance. Your monthly mortgage payment for the coming year will be $2,958.56, of which $2,401.93 will be for principal and interest and $556.63 will go into your escrow account.",
-      "confidence": 0.7308,
-      "latency_ms": 25.6,
+      "answer": "Your monthly mortgage payment for the coming year will be $2,958.56, of which $2,401.93 will be for principal and interest and $556.63 will go into your escrow account.",
+      "confidence": 0.779,
+      "latency_ms": 24.18,
       "citations": [
-        "LF-1003_loan_agreement.pdf p.2",
         "LF-1003_respa_disclosures.pdf p.1"
       ],
       "gold": [
@@ -614,10 +613,10 @@
       ],
       "correct": 1.0,
       "citation_precision": 1.0,
-      "citation_recall": 1.0,
+      "citation_recall": 0.5,
       "citation_page_accuracy": 1.0,
       "faithfulness": 1.0,
-      "answer_relevancy": 0.6666666666666666,
+      "answer_relevancy": 0.5555555555555556,
       "context_precision": 1.0,
       "context_recall": 1.0
     },
@@ -626,11 +625,10 @@
       "type": "multi_doc",
       "question": "What monthly escrow payment is stated in the RESPA escrow account disclosure and in the loan agreement escrow items section for LF-1011?",
       "no_answer": false,
-      "answer": "Borrower shall pay to Lender on the day monthly payments are due a sum for Escrow Items, initially $545.09 per month, covering property taxes and hazard insurance. Your monthly mortgage payment for the coming year will be $8,168.92, of which $7,623.83 will be for principal and interest and $545.09 will go into your escrow account.",
-      "confidence": 0.7308,
-      "latency_ms": 25.31,
+      "answer": "Your monthly mortgage payment for the coming year will be $8,168.92, of which $7,623.83 will be for principal and interest and $545.09 will go into your escrow account.",
+      "confidence": 0.779,
+      "latency_ms": 22.44,
       "citations": [
-        "LF-1011_loan_agreement.pdf p.2",
         "LF-1011_respa_disclosures.pdf p.1"
       ],
       "gold": [
@@ -639,10 +637,10 @@
       ],
       "correct": 1.0,
       "citation_precision": 1.0,
-      "citation_recall": 1.0,
+      "citation_recall": 0.5,
       "citation_page_accuracy": 1.0,
       "faithfulness": 1.0,
-      "answer_relevancy": 0.6666666666666666,
+      "answer_relevancy": 0.5555555555555556,
       "context_precision": 1.0,
       "context_recall": 1.0
     },
@@ -653,7 +651,7 @@
       "no_answer": false,
       "answer": "Proposed Policy Amount: $1,366,100.00. 3. Title to the fee simple estate is at the Effective Date vested in: Casey Nakamura. In return for a loan that Borrower has received, Borrower promises to pay U.S. $1,366,100.00 (this amount is called the \"Principal\"), plus interest, to the order of Lender.",
       "confidence": 0.7124,
-      "latency_ms": 24.74,
+      "latency_ms": 23.52,
       "citations": [
         "LF-1005_title_commitment.pdf p.1",
         "LF-1005_loan_agreement.pdf p.1"
@@ -678,7 +676,7 @@
       "no_answer": false,
       "answer": "Proposed Policy Amount: $701,600.00. 3. Title to the fee simple estate is at the Effective Date vested in: Emerson Delacroix. In return for a loan that Borrower has received, Borrower promises to pay U.S. $701,600.00 (this amount is called the \"Principal\"), plus interest, to the order of Lender.",
       "confidence": 0.7124,
-      "latency_ms": 26.9,
+      "latency_ms": 27.73,
       "citations": [
         "LF-1009_title_commitment.pdf p.1",
         "LF-1009_loan_agreement.pdf p.1"
@@ -703,7 +701,7 @@
       "no_answer": true,
       "answer": "I couldn't find sufficient evidence in the uploaded documents.",
       "confidence": 0.0,
-      "latency_ms": 12.12,
+      "latency_ms": 15.19,
       "citations": [],
       "gold": []
     },
@@ -714,7 +712,7 @@
       "no_answer": true,
       "answer": "I couldn't find sufficient evidence in the uploaded documents.",
       "confidence": 0.0,
-      "latency_ms": 14.68,
+      "latency_ms": 17.82,
       "citations": [],
       "gold": []
     },
@@ -724,8 +722,8 @@
       "question": "What is the current national average 30-year mortgage rate this week?",
       "no_answer": true,
       "answer": "I couldn't find sufficient evidence in the uploaded documents.",
-      "confidence": 0.2511,
-      "latency_ms": 16.61,
+      "confidence": 0.2824,
+      "latency_ms": 16.58,
       "citations": [],
       "gold": []
     },
@@ -736,7 +734,7 @@
       "no_answer": true,
       "answer": "I couldn't find sufficient evidence in the uploaded documents.",
       "confidence": 0.2251,
-      "latency_ms": 17.21,
+      "latency_ms": 16.93,
       "citations": [],
       "gold": []
     },
@@ -747,7 +745,7 @@
       "no_answer": true,
       "answer": "I couldn't find sufficient evidence in the uploaded documents.",
       "confidence": 0.1008,
-      "latency_ms": 17.95,
+      "latency_ms": 17.12,
       "citations": [],
       "gold": []
     },
@@ -758,7 +756,7 @@
       "no_answer": true,
       "answer": "I couldn't find sufficient evidence in the uploaded documents.",
       "confidence": 0.1705,
-      "latency_ms": 15.35,
+      "latency_ms": 16.98,
       "citations": [],
       "gold": []
     },
@@ -769,7 +767,7 @@
       "no_answer": false,
       "answer": "Under the Real Estate Settlement Procedures Act (RESPA), 12 U.S.C. 2605, you are notified that the servicing of your loan may be assigned, sold, or transferred. Lender or its agent may make reasonable entries upon and inspections of the Property.",
       "confidence": 0.6073,
-      "latency_ms": 22.54,
+      "latency_ms": 22.72,
       "citations": [
         "LF-1004_respa_disclosures.pdf p.1",
         "LF-1004_loan_agreement.pdf p.2"
@@ -783,7 +781,7 @@
       "no_answer": true,
       "answer": "I couldn't find sufficient evidence in the uploaded documents.",
       "confidence": 0.1354,
-      "latency_ms": 17.28,
+      "latency_ms": 19.08,
       "citations": [],
       "gold": []
     }

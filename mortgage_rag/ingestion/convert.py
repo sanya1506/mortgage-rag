@@ -12,6 +12,7 @@ The original upload is kept next to the generated PDF; citations name the origin
 from __future__ import annotations
 
 import html
+import re
 from pathlib import Path
 
 import pymupdf
@@ -32,6 +33,10 @@ p { margin: 0 0 5pt 0; }
 table { border-collapse: collapse; margin: 4pt 0 8pt 0; }
 td { border: 0.5pt solid #888; padding: 2pt 4pt; font-size: 9pt; }
 """
+
+
+# A line that is a list item or a "Label: value" row, never to be merged with its neighbours.
+LIST_LINE = re.compile(r"^(?:[-*\u2022]\s+|[-*\u2022](?=[A-Z])|\d{1,2}[.)]\s+|[A-Z][\w ()&/'-]{1,40}:\s+\S)")
 
 
 class UnsupportedFileError(ValueError):
@@ -94,6 +99,9 @@ def _text_to_html(text: str) -> str:
         elif raw.lstrip().startswith("#") or looks_like_heading(line):
             flush()
             parts.append(f"<h2>{html.escape(line)}</h2>")
+        elif LIST_LINE.match(line):  # bullets and "Label: value" rows keep their own line
+            flush()
+            parts.append(f"<p>{html.escape(line)}</p>")
         else:
             para.append(line)
     flush()

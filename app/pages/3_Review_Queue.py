@@ -11,7 +11,9 @@ st.set_page_config(page_title="Review queue", layout="wide")
 st.title("Review queue")
 svc, pipe = get_service(), get_pipeline()
 st.caption(
-    f"Thresholds: OCR_MIN_PAGE_CONF={svc.s.ocr_min_page_conf:.2f}, OCR_MIN_DOC_CONF={svc.s.ocr_min_doc_conf:.2f}"
+    "Thresholds for OCR engine {}: OCR_MIN_PAGE_CONF={:.2f}, OCR_MIN_DOC_CONF={:.2f}".format(
+        pipe.ocr.name, *svc.s.ocr_gate(pipe.ocr.name)
+    )
 )
 reviewer = st.text_input("Reviewer", "reviewer")
 

@@ -28,6 +28,11 @@ DEFAULT_LLM_MODELS: dict[str, str] = {
 }
 
 DEFAULT_MIN_SCORES: dict[str, float] = {"cohere": 0.30, "cross_encoder": 0.40, "lexical": 0.60, "none": 0.0}
+# Scoped searches (one loan file): filled in from upload-benchmark calibration; others use DEFAULT_MIN_SCORES.
+DEFAULT_MIN_SCORES_SCOPED: dict[str, float] = {"lexical": 0.45}
+# OCR quality gate (page, document). RapidOCR's word-level confidence is ~0.80 on clean scans and
+# 0-0.70 on failed ones (measured with degraded scans in the upload benchmark).
+OCR_GATE_DEFAULTS: dict[str, tuple[float, float]] = {"rapidocr": (0.65, 0.75), "default": (0.70, 0.80)}
 
 
 class Settings(BaseSettings):
@@ -54,8 +59,9 @@ class Settings(BaseSettings):
     # OCR quality gate
     ocr_engine: OCREngineName = "auto"
     max_upload_mb: int = Field(50, ge=1)
-    ocr_min_page_conf: float = Field(0.70, ge=0, le=1)
-    ocr_min_doc_conf: float = Field(0.80, ge=0, le=1)
+    # Unset: per-engine defaults (engines report confidence on different scales; see OCR_GATE_DEFAULTS)
+    ocr_min_page_conf: float | None = Field(None, ge=0, le=1)
+    ocr_min_doc_conf: float | None = Field(None, ge=0, le=1)
     native_text_min_chars: int = 40
     # Table extraction: pdfplumber (default) | none (skip tables, faster ingestion)
     table_extractor: Literal["pdfplumber", "none"] = "pdfplumber"
@@ -70,6 +76,9 @@ class Settings(BaseSettings):
     final_top_k: int = 5
     # None -> per-reranker default (scores are normalised to [0,1] but distributions differ)
     retrieval_min_score: float | None = Field(None, ge=0, le=1)
+    # Threshold when the search is limited to named loan files (e.g. the document just uploaded). Unset:
+    # per-reranker default calibrated with the upload benchmark (see eval/upload_bench).
+    retrieval_min_score_scoped: float | None = Field(None, ge=0, le=1)
 
     # Citations
     citation_policy: Literal["strip", "flag"] = "strip"
@@ -96,6 +105,22 @@ class Settings(BaseSettings):
         if self.retrieval_min_score is not None:
             return self.retrieval_min_score
         return DEFAULT_MIN_SCORES[self.reranker]
+
+    @property
+    def resolved_min_score_scoped(self) -> float:
+        if self.retrieval_min_score_scoped is not None:
+            return self.retrieval_min_score_scoped
+        if self.retrieval_min_score is not None:
+            return self.retrieval_min_score
+        return DEFAULT_MIN_SCORES_SCOPED.get(self.reranker, DEFAULT_MIN_SCORES[self.reranker])
+
+    def ocr_gate(self, engine: str) -> tuple[float, float]:
+        """(min page confidence, min document confidence) for an OCR engine."""
+        page, doc = OCR_GATE_DEFAULTS.get(engine, OCR_GATE_DEFAULTS["default"])
+        return (
+            self.ocr_min_page_conf if self.ocr_min_page_conf is not None else page,
+            self.ocr_min_doc_conf if self.ocr_min_doc_conf is not None else doc,
+        )
 
     @property
     def db_path(self) -> Path:

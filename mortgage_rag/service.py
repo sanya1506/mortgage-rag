@@ -191,11 +191,13 @@ class RAGService:
                 retrieval_ms=round(rr.retrieval_ms, 2), rerank_ms=round(rr.rerank_ms, 2)
             ),
         )
-        min_score = self.s.resolved_min_score
+        scoped = bool(eff and eff.loan_file_ids)
+        min_score = self.s.resolved_min_score_scoped if scoped else self.s.resolved_min_score
         top_chunks = {cid: rr.chunks[cid] for cid in rr.top if cid in rr.chunks}
         if not rr.reranked or rr.confidence < min_score:
             result.no_answer_reason = (
-                f"retrieval confidence {rr.confidence:.2f} below RETRIEVAL_MIN_SCORE {min_score:.2f}"
+                f"retrieval confidence {rr.confidence:.2f} below "
+                f"{'RETRIEVAL_MIN_SCORE_SCOPED' if scoped else 'RETRIEVAL_MIN_SCORE'} {min_score:.2f}"
             )
             return self._finish(result, t0, session_id, top_chunks, log, eff)
 

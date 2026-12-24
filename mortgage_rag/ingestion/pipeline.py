@@ -126,7 +126,7 @@ class IngestionPipeline:
         else:
             gate_note = None
         dtype = document_type or detect_document_type(path.name, pages[0].text if pages else "")
-        gate = evaluate_quality(pages, self.s.ocr_min_page_conf, self.s.ocr_min_doc_conf)
+        gate = evaluate_quality(pages, *self.s.ocr_gate(self.ocr.name))
         if gate_note:
             gate.reasons.insert(0, gate_note)
         rec = DocumentRecord(

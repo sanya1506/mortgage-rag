@@ -154,6 +154,25 @@ any metric is below `eval/thresholds.yaml`. See [eval/report.md](eval/report.md)
 `EVAL_RAGAS_MODE=ragas` (with `pip install .[eval]` and an LLM key) uses the ragas library; the default
 `offline` mode computes deterministic lexical re-implementations of the same four metrics and labels them so.
 
+### Upload benchmark (generated documents, checked fact by fact)
+
+`make upload-bench` generates 24 loan documents in 4 layouts and 6 formats (PDF, Word, text, Markdown,
+scanned PDF, phone photo), uploads each as its own loan file, asks about each of 20 known facts in 2-4
+wordings plus questions whose answer is not in the document, and grades every answer against the generated
+ground truth (correct = the true value is in the answer and the citation is the uploaded file). Results with
+the offline profile (`LLM_PROVIDER=extractive`, no API key):
+
+| Set | Questions | Correct | Wrong | Refused (answerable) | Correct refusals (answer absent) | Facts readable after extraction/OCR |
+|---|---|---|---|---|---|---|
+| Dev, seed 101 (tuned on) | 1,224 | 69.1% | 8.2% | 22.7% | 100% | 98.9% |
+| Held out, seed 202, unseen wording | 1,056 | 44.0% | 4.3% | 51.8% | 100% | 99.0% |
+
+The held-out set is the honest number for the offline engine: it matches words, so questions worded unlike
+the document are refused (it does not invent answers: 100% correct refusals on both sets). Text formats score
+about 79%, scans 53% and photos 46% on the dev set. Reports with per-fact, per-layout and per-format tables and
+every failed case: [eval/upload_bench/](eval/upload_bench/). `--calibrate` disables the confidence gate and
+prints the threshold sweep used to pick `RETRIEVAL_MIN_SCORE_SCOPED`.
+
 ## Repository layout
 
 ```

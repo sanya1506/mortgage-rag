@@ -138,6 +138,8 @@ STOPWORDS = frozenset(
 # Words that describe the *question* rather than the content being sought.
 QUERY_META = frozenset(
     [
+        "money",
+        "funds",
         "clause",
         "clauses",
         "provision",
@@ -180,6 +182,11 @@ QUERY_META = frozenset(
         "included",
         "loans",
         "lf",
+        "name",
+        "company",
+        "institution",
+        "kind",
+        "type",
     ]
 )
 
@@ -218,6 +225,21 @@ SYNONYM_GROUPS = [
     {"insurance", "insurer", "coverage"},
     {"cancel", "terminate", "termination"},
     {"default", "breach"},
+    {"lender", "lending", "lend", "mortgagee", "creditor"},
+    {"borrower", "mortgagor", "debtor"},
+    {"loan", "mortgage", "facility", "note"},
+    {"mature", "maturity", "repayable", "repaid", "final"},
+    {"closing", "close", "closes", "completion", "settlement"},
+    {"prepay", "prepays", "prepayment", "prepaid", "early", "discharge"},
+    {"property", "premises", "home", "house", "residence"},
+    {"law", "laws", "jurisdiction", "govern", "governed", "governing"},
+    {"credit", "concession"},
+    {"originate", "origination", "arrangement"},
+    {"installment", "instalment", "payment"},
+    {"coverage", "insured", "insurance"},
+    {"grace", "late", "overdue", "unpaid"},
+    {"homeowner", "homeowners", "hazard", "dwelling"},
+    {"carry", "maintain", "keep"},
 ]
 _SYN: dict[str, frozenset[str]] = {}
 for _group in SYNONYM_GROUPS:
@@ -240,8 +262,16 @@ def terms(text: str) -> list[str]:
     return [stem(t) for t in _TOKEN.findall(text.lower()) if t not in STOPWORDS]
 
 
+# Question phrasings whose words would match the wrong thing ("borrowed" shares a stem with "Borrower").
+QUERY_REWRITES = [
+    (re.compile(r"\b(?:was|were|is|am|are|being)\s+borrowed\b|\bborrowing\b", re.I), "principal amount")
+]
+
+
 def query_terms(text: str) -> list[str]:
     text = re.sub(r"\bLF-\d+\b", " ", text, flags=re.I)
+    for rx, repl in QUERY_REWRITES:
+        text = rx.sub(repl, text)
     seen: list[str] = []
     for raw in _TOKEN.findall(text.lower()):
         if raw in STOPWORDS or raw in QUERY_META:
@@ -255,18 +285,22 @@ def query_terms(text: str) -> list[str]:
 def split_sentences(text: str) -> list[str]:
     """Paragraph -> sentence split; whitespace normalised. Numbered headings ("11. TITLE") stay whole."""
     out: list[str] = []
-    for para in re.split(r"\n{2,}|\n(?=\|)", text):
+    # paragraphs; a table row, bullet or "Label: value" line always starts a new unit
+    for para in re.split(
+        r"\n{2,}|\n(?=\||[-*\u2022]\s|[-*\u2022](?=[A-Z])|[A-Z][\w ()&/'-]{1,40}:\s+\S)", text
+    ):
         para = " ".join(para.split())
         if not para:
             continue
         pending = ""
         for sent in re.split(r"(?<=[a-z0-9)%\"][.!?])\s+(?=[A-Z\"(]|\d+\.\d+(?:\.\d+)*\s+[A-Z])", para):
             sent = sent.strip()
-            if re.fullmatch(r"\d+(?:\.\d+)*\.", sent):  # "11." is a heading number, not a sentence
+            if re.fullmatch(r"\d{1,2}(?:\.\d+)*\.", sent):  # "11." is a heading number, not a sentence
                 pending = f"{pending}{sent} "
                 continue
             if sent:
-                tail = re.search(r"\s(\d+\.)$", sent)  # "... plat. 2." -> "2." belongs to the next item
+                # "... plat. 2." -> "2." belongs to the next item (1-2 digits: never a year such as "2026.")
+                tail = re.search(r"\s(\d{1,2}\.)$", sent)
                 if tail:
                     sent = sent[: tail.start()].rstrip()
                 out.append(pending + sent)

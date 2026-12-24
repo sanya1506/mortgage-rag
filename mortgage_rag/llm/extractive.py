@@ -45,8 +45,68 @@ def _is_fragment(sent: str, si: int, n: int) -> bool:
 
 
 # Questions asking for a value, and sentences that state one (amount, percentage, date, count).
-VALUE_Q_RE = re.compile(r"^\s*(what|how much|how many|how long|when|which|who)\b", re.I)
-VALUE_RE = re.compile(r"\d|\$|USD|percent", re.I)
+_MONTHS = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+# Answer types: what kind of value the question asks for, and how to recognise it in a sentence.
+ANSWER_TYPES: dict[str, re.Pattern[str]] = {
+    "date": re.compile(
+        rf"\b{_MONTHS}\s+\d{{1,2}},?\s+\d{{4}}|\b\d{{1,2}}\s+{_MONTHS}\s+\d{{4}}|\b\d{{4}}-\d{{2}}-\d{{2}}|\b\d{{1,2}}/\d{{1,2}}/\d{{4}}"
+    ),
+    "money": re.compile(
+        r"(?:\$|\bUSD\s?)\s?\d[\d,]*(?:\.\d{2})?|\b\d[\d,]*\.\d{2}\s*(?:dollars|USD)\b", re.I
+    ),
+    "percent": re.compile(r"\d(?:\.\d+)?\s?(?:%|percent\b)", re.I),
+    "days": re.compile(r"\b\d{1,3}\s+(?:calendar\s+|business\s+)?days?\b", re.I),
+    "years": re.compile(
+        r"\b\d{1,3}\s*(?:-\s*)?years?\b|\b\d{2,3}\s+(?:monthly\s+)?(?:payments|periods|months)\b", re.I
+    ),
+    "name": re.compile(
+        r"\(\s*(?:the\s+)?\"(?:Lender|Borrower)\"\s*\)|\b(?:Inc|LLC|N\.A|Bank|Company|Co|Corporation|Union|Association)\b|"
+        r"^\|?\s*(?:Lender|Borrower)\s*[:|]\s*[A-Z]|\b(?:Prepared for|between|by)\s+[A-Z][a-z]+\s+[A-Z]|Dear\s+[A-Z]"
+    ),
+    "address": re.compile(
+        r"\b\d{2,6}\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\s+(?:St|Ave|Rd|Dr|Ln|Blvd|Ct|Way|Pl|Ter|Cir)\b"
+    ),
+    "law": re.compile(r"\blaws?\s+of\b|\bgoverned\b|\bGoverning law\b", re.I),
+    # soft preference for operative sentences (the ones stating a figure) when the wording is asked for
+    "value": re.compile(r"\d|\$|\bpercent\b", re.I),
+    # "there is no such charge" is an answer to "is there a penalty / fee?"
+    "none": re.compile(
+        r"\b(without|no|none|not subject to|free of)\b[^.]{0,60}\b(penalt\w*|premium|charges?|fees?)?", re.I
+    ),
+}
+# (question pattern, accepted answer types); first match wins
+QUESTION_TYPES: list[tuple[re.Pattern[str], set[str]]] = [
+    # asks for wording, not a value
+    (re.compile(r"\b(clause|provision|section|wording|describe|explain|summari[sz]e)\b", re.I), {"value"}),
+    (re.compile(r"\b(law|laws|jurisdiction|govern\w*)\b", re.I), {"law"}),
+    (re.compile(r"\b(when|what date|which date|date|mature|maturity|start)\b", re.I), {"date"}),
+    (re.compile(r"\b(how many days|grace)\b", re.I), {"days"}),
+    (re.compile(r"\b(how many years|how long|term)\b", re.I), {"years"}),
+    (re.compile(r"\b(rate|percent|percentage)\b", re.I), {"percent"}),
+    (re.compile(r"\blate\b", re.I), {"percent", "money"}),
+    (re.compile(r"\b(penalty|prepay\w*|pay\w* off|early)\b", re.I), {"percent", "money", "none"}),
+    (re.compile(r"\bcharges?\b", re.I), {"percent", "money"}),
+    (re.compile(r"\b(who|name|company|institution)\b", re.I), {"name"}),
+    (re.compile(r"\b(where|address|located|secures?)\b", re.I), {"address"}),
+    (re.compile(r"\b(how much|how big|amount|fee|price|value|payment|credit|concession|coverage|cost|escrow|insurance)\b", re.I), {"money"}),
+]  # fmt: skip
+
+
+# Statements that a value does NOT apply (superseded / estimate-only); demoted unless asked about.
+NOT_OPERATIVE = re.compile(
+    r"\b(superseded|no longer|replaced by|is not a representation|for convenience only)\b", re.I
+)
+
+
+def expected_types(question: str) -> set[str]:
+    for rx, types in QUESTION_TYPES:
+        if rx.search(question):
+            return types
+    return set()
+
+
+def has_type(sent: str, types: set[str]) -> bool:
+    return any(ANSWER_TYPES[t].search(sent) for t in types)
 
 
 def _field(text: str, name: str) -> str:
@@ -56,6 +116,7 @@ def _field(text: str, name: str) -> str:
 
 class ExtractiveChatModel(BaseChatModel):
     min_coverage: float = 0.7
+    min_coverage_typed: float = 0.5
     max_quote: int = 300
     # Optional corpus IDF (set by the service): rare question words count more than common ones.
     idf: Callable[[str], float] | None = None
@@ -90,7 +151,7 @@ class ExtractiveChatModel(BaseChatModel):
 
     # ----------------------------------------------------------------- tasks
     def _ranked_sentences(
-        self, q: list[str], blocks: list[re.Match[str]]
+        self, q: list[str], blocks: list[re.Match[str]], types: set[str] | None = None
     ) -> list[tuple[float, int, int, str, float]]:
         """(score, block index, sentence index, sentence, context coverage), best first.
 
@@ -100,12 +161,13 @@ class ExtractiveChatModel(BaseChatModel):
         out = []
         w = self._weight
         qpairs = set(itertools.pairwise(q))
-        wants_value = self._wants_value
+        types = types or set()
         for bi, b in enumerate(blocks):
             sec, ctx = b["sec"], f"{b['file'].replace('_', ' ')} {b['sec']}"
             sents = split_sentences(b["text"])
             for si, sent in enumerate(sents):
-                if (sec and sent in sec) or len(terms(sent)) < 3 or _is_fragment(sent, si, len(sents)):
+                short = len(terms(sent)) < 3 and not (types and types != {"value"} and has_type(sent, types))
+                if (sec and sent in sec) or short or _is_fragment(sent, si, len(sents)):
                     continue
                 own = _coverage(q, sent, w)
                 full = _coverage(q, f"{ctx} {sent}")
@@ -114,13 +176,16 @@ class ExtractiveChatModel(BaseChatModel):
                         continue
                     full *= 0.9
                 phrase = len(qpairs & set(itertools.pairwise(terms(sent)))) / len(qpairs) if qpairs else 0.0
-                value = 0.15 if wants_value and VALUE_RE.search(sent) else 0.0
+                if types == {"value"}:
+                    value = 0.15 if has_type(sent, types) else 0.0
+                else:
+                    value = (0.3 if has_type(sent, types) else -0.1) if types else 0.0
+                if NOT_OPERATIVE.search(sent):
+                    value -= 0.25
                 brevity = -0.002 * max(0, len(sent.split()) - 25)
                 score = full + 0.25 * own + 0.1 * phrase + value + brevity - 0.002 * bi
                 out.append((round(score, 6), bi, si, sent, full))
         return sorted(out, key=lambda x: (-x[0], x[1], x[2]))
-
-    _wants_value: bool = False
 
     def _weight(self, term: str) -> float:
         return max(self.idf(term), 0.1) if self.idf is not None else 1.0
@@ -141,9 +206,8 @@ class ExtractiveChatModel(BaseChatModel):
         question = _field(human, "QUESTION")
         blocks = list(BLOCK_RE.finditer(human))
         q = query_terms(question)
-        self._wants_value = bool(VALUE_Q_RE.search(question))
-        ranked = self._ranked_sentences(q, blocks)
-        self._wants_value = False
+        types = expected_types(question)
+        ranked = self._ranked_sentences(q, blocks, types)
         if not ranked or not q:
             return {"answer": NO_ANSWER_TEXT, "insufficient_evidence": True, "citations": []}
 
@@ -151,6 +215,12 @@ class ExtractiveChatModel(BaseChatModel):
             b = blocks[bi]
             t = set(terms(f"{b['file'].replace('_', ' ')} {b['sec']} {sent}"))
             return {x for x in q if has_term(x, t)}
+
+        def need(ch: list[tuple[int, int, str]]) -> float:
+            """Coverage required; lower when the lead sentence holds the kind of value asked for."""
+            return (
+                self.min_coverage_typed if types and ch and has_type(ch[0][2], types) else self.min_coverage
+            )
 
         chosen: list[tuple[int, int, str]] = []
         union: set[str] = set()
@@ -160,9 +230,9 @@ class ExtractiveChatModel(BaseChatModel):
                 continue
             chosen.append((bi, si, sent))
             union |= covered(bi, sent)
-            if len(union) / len(q) >= self.min_coverage or len(chosen) == 3:
+            if len(union) / len(q) >= self.min_coverage or len(chosen) == 3:  # keep gathering evidence
                 break
-        if len(union) / len(q) < self.min_coverage:
+        if len(union) / len(q) < need(chosen):
             return {"answer": NO_ANSWER_TEXT, "insufficient_evidence": True, "citations": []}
         answer: list[str] = []
         cites = []

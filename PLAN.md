@@ -94,6 +94,16 @@ Each milestone: `ruff check`, `pytest`, then a commit.
 - **Fixed document set is explicit.** Refusals keep the exact required sentence in `answer`; a separate
   `scope_note` says how many documents/loan files were searched and whether a named loan file is missing
   or still in review. Any workspace loan file id named in a question (not just `LF-####`) scopes the search.
+- **Generated-upload benchmark (post-M5).** `synthetic/varied.py` writes loan documents in 4 layouts (US note,
+  facility agreement, approval letter, term sheet) and 6 formats (PDF, Word, text, Markdown, scanned PDF,
+  phone photo) with 20 known facts each plus distractors (superseded estimate rate, returned-payment fee);
+  `evaluation/upload_bench.py` uploads each as its own loan file, asks every fact 2-4 ways plus questions
+  whose answer is absent, and grades answers against the ground truth (value normalised: $/USD, 6.5%,
+  four date styles; correct also needs a citation to that file). Seed 101 is the dev set used for tuning;
+  seed 202 with different question wording is held out and was not tuned on. Decisions it drove:
+  word-level RapidOCR with digit/date repair; per-engine OCR gate (RapidOCR 0.65/0.75) plus an
+  "ink but no text" rule; a separate `RETRIEVAL_MIN_SCORE_SCOPED` (lexical 0.45, chosen by sweep so that
+  correct refusals stay 100%) for questions limited to one uploaded file.
 
 ## 8. Status
 

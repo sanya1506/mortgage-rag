@@ -13,4 +13,5 @@ data/exports/
 *.egg-info/
 data/eval_index/
 data/uploads/
+data/bench/
 .claude/
